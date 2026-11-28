@@ -114,6 +114,20 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
         view.feed(byteArray: ArraySlice(bytes))
     }
 
+    /// Start a toolbar command on the shell's input line, using the terminal's
+    /// paste mode and clearing any unfinished command first, as on desktop.
+    func shellCommandInput(_ command: String) throws -> Data {
+        guard let input = view.terminalInputStateSnapshot(), !input.isAlternateBuffer else {
+            throw TmuxProblem.shellUnavailable
+        }
+        var bytes = Data([0x05, 0x15]) // End of line, then clear to the beginning.
+        if input.bracketedPasteMode { bytes.append(contentsOf: EscapeSequences.bracketedPasteStart) }
+        bytes.append(contentsOf: command.utf8)
+        if input.bracketedPasteMode { bytes.append(contentsOf: EscapeSequences.bracketedPasteEnd) }
+        bytes.append(0x0d)
+        return bytes
+    }
+
     /// Writes a line of the app's own into the terminal, dimmed, as the
     /// desktop writes its notices.
     func notice(_ text: String) {

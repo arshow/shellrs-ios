@@ -23,11 +23,21 @@ enum HostListRequest: Equatable {
     case search
 }
 
+enum TerminalInspector: Equatable {
+    case files
+    case tmux
+}
+
 /// What the app holds while it runs: the core, the saved hosts, sync and
 /// the terminals open.
 @MainActor
 @Observable
 final class AppModel {
+    private struct InspectorState {
+        let tool: TerminalInspector
+        var isShown: Bool
+    }
+
     let core: Core
     let hosts: HostsModel
     let purchases: PurchaseModel
@@ -71,29 +81,43 @@ final class AppModel {
     /// Whether a wide window shows its sidebar; hidden, the page has the
     /// width.
     var sidebarShown = true
-    /// Whether a wide window shows the files of the terminal shown beside
-    /// it, as the desktop's right sidebar does; a narrow one shows them
-    /// over the terminal when asked. Kept by host as the desktop keeps its
-    /// right sidebar: a terminal shown shows them if its host's were shown,
-    /// and a host never shown them does not.
-    var showsFiles: Bool {
+    /// The tool shown beside the terminal, or over it when space is limited.
+    /// The right sidebar's selection follows the host while the app runs.
+    var terminalInspector: TerminalInspector? {
         get {
-            shownSession.map { filesShown.contains($0.host.id) } ?? false
+            guard let host = shownSession?.host.id,
+                let inspector = inspectorsByHost[host], inspector.isShown
+            else { return nil }
+            return inspector.tool
         }
         set {
-            guard let host = shownSession?.host.id else {
-                return
-            }
-            if newValue {
-                filesShown.insert(host)
+            guard let host = shownSession?.host.id else { return }
+            if let newValue {
+                inspectorsByHost[host] = InspectorState(tool: newValue, isShown: true)
             } else {
-                filesShown.remove(host)
+                inspectorsByHost[host]?.isShown = false
             }
         }
     }
-    /// The hosts whose files are shown, while the app runs: its terminals
-    /// do not outlive it either.
-    private var filesShown: Set<UInt64> = []
+    private var inspectorsByHost: [UInt64: InspectorState] = [:]
+
+    var showsFiles: Bool {
+        get { terminalInspector == .files }
+        set {
+            if newValue || showsFiles {
+                terminalInspector = newValue ? .files : nil
+            }
+        }
+    }
+
+    var showsTmux: Bool {
+        get { terminalInspector == .tmux }
+        set {
+            if newValue || showsTmux {
+                terminalInspector = newValue ? .tmux : nil
+            }
+        }
+    }
 
     /// One stable sheet host outside both layout branches. Authentication can wait
     /// behind an editor, but a fold never answers or cancels its prompt.
@@ -151,7 +175,8 @@ final class AppModel {
     }
 
     var sidebarVisible: Bool {
-        layout.showsSidebar(requested: sidebarShown, filesShown: showsFiles && terminalShown)
+        layout.showsSidebar(
+            requested: sidebarShown, filesShown: terminalInspector != nil && terminalShown)
     }
 
     /// Whether the terminal chosen is in sight: over a narrow window's
@@ -161,11 +186,15 @@ final class AppModel {
     }
 
     var filesCoverTerminal: Bool {
-        showsFiles && terminalShown && !layout.fitsFilesBesideTerminal
+        showsFiles && inspectorCoversTerminal
+    }
+
+    var inspectorCoversTerminal: Bool {
+        terminalInspector != nil && terminalShown && !layout.fitsFilesBesideTerminal
     }
 
     var terminalInputAllowed: Bool {
-        guard presentedSheet == nil, !filesCoverTerminal else { return false }
+        guard presentedSheet == nil, !inspectorCoversTerminal else { return false }
         if showsFiles, let files = shownSession?.files {
             let folder = files.folderState(for: files.path.last ?? "/")
             if folder.naming != nil || folder.importing || !folder.deleting.isEmpty
@@ -179,10 +208,10 @@ final class AppModel {
 
     func setSidebarVisible(_ visible: Bool) {
         // Automatic space budgeting is temporary, not a change in preference.
-        let filesBeside = showsFiles && terminalShown
-        if !visible, filesBeside, !layout.fitsThreeColumns { return }
-        if visible, filesBeside, !layout.fitsThreeColumns {
-            showsFiles = false
+        let inspectorShown = terminalInspector != nil && terminalShown
+        if !visible, inspectorShown, !layout.fitsThreeColumns { return }
+        if visible, inspectorShown, !layout.fitsThreeColumns {
+            terminalInspector = nil
         }
         sidebarShown = visible
     }
@@ -325,7 +354,14 @@ final class AppModel {
         }
     }
 
-    /// ⌘⌥B: the files beside the terminal shown on a wide window.
+    /// ⌘⌥B: hide the right sidebar or reopen the host's last tool.
+    func toggleTerminalInspector() {
+        guard isWide, terminalShown, let host = shownSession?.host.id else { return }
+        let lastTool = inspectorsByHost[host]?.tool ?? .files
+        terminalInspector = terminalInspector == nil ? lastTool : nil
+    }
+
+    /// The Files button opens Files in the right sidebar or closes it.
     func toggleFiles() {
         if isWide, terminalShown {
             showsFiles.toggle()

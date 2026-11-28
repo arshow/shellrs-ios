@@ -30,6 +30,14 @@ struct TerminalWorkspace: View {
                             }
                         }
                         ToolbarItem(placement: .primaryAction) {
+                            Button(
+                                "tmux",
+                                systemImage: model.showsTmux ? "rectangle.split.2x1.fill" : "rectangle.split.2x1"
+                            ) {
+                                model.showsTmux.toggle()
+                            }
+                        }
+                        ToolbarItem(placement: .primaryAction) {
                             TerminalMenu(session: session)
                         }
                     }
@@ -43,6 +51,21 @@ struct TerminalWorkspace: View {
             } else {
                 SessionList()
             }
+        }
+    }
+}
+
+struct TerminalInspectorPane: View {
+    let inspector: TerminalInspector
+    let session: TerminalSession
+
+    var body: some View {
+        switch inspector {
+        case .files:
+            FilesPane(session: session)
+        case .tmux:
+            TmuxPane(session: session)
+                .id(session.id)
         }
     }
 }

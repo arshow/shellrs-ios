@@ -27,6 +27,14 @@ final class TerminalSession: Identifiable {
     /// The host's files over SFTP on this terminal's connection, once
     /// asked for; it outlives reconnecting, its transfers with it.
     private(set) var files: FilesModel?
+    @ObservationIgnored lazy var tmux = TmuxModel(
+        execute: { [weak self] command in
+            guard let self else { throw SshError.NotConnected }
+            return try await self.runTmuxCommand(command)
+        }, enter: { [weak self] command in
+            guard let self else { throw SshError.NotConnected }
+            try self.enterTmuxCommand(command)
+        })
 
     @ObservationIgnored private let core: Core
     @ObservationIgnored private var connection: Connection?
@@ -57,6 +65,7 @@ final class TerminalSession: Identifiable {
     func start() {
         attempt += 1
         let attempt = attempt
+        tmux.reset()
         state = .connecting
         prompt = nil
         latency = nil
@@ -137,6 +146,19 @@ final class TerminalSession: Identifiable {
         connection?.answer(promptId: prompt.id, reply: reply)
     }
 
+    private func runTmuxCommand(_ command: String) async throws -> String {
+        guard state == .connected, let connection else { throw SshError.NotConnected }
+        let attempt = attempt
+        let output = try await connection.exec(command: command)
+        guard self.attempt == attempt, state == .connected else { throw SshError.NotConnected }
+        return String(decoding: output.stdout, as: UTF8.self)
+    }
+
+    private func enterTmuxCommand(_ command: String) throws {
+        guard state == .connected, let terminal else { throw SshError.NotConnected }
+        try terminal.write(bytes: surface.shellCommandInput(command))
+    }
+
     private func handle(_ event: ConnectionEvent, on connection: Connection, attempt: Int) {
         switch event {
         case .prompt(let prompt):
@@ -211,6 +233,7 @@ final class TerminalSession: Identifiable {
         prompt = nil
         terminal = nil
         connection = nil
+        tmux.reset()
         files?.terminalClosed()
         if let reason {
             surface.notice(reason)

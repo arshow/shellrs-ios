@@ -21,11 +21,11 @@ struct RootView: View {
                     }
                 }
                 .allowsHitTesting(
-                    !model.filesCoverTerminal
+                    !model.inspectorCoversTerminal
                         && (model.isWide || !model.terminalPresented)
                 )
                 .accessibilityHidden(
-                    model.filesCoverTerminal
+                    model.inspectorCoversTerminal
                         || (!model.isWide && model.terminalPresented))
 
                 // A full-window layer, in the same scene as the workspace. Unlike a
@@ -35,14 +35,14 @@ struct RootView: View {
                 {
                     TerminalScreen(session: session)
                         .id(session.id)
-                        .allowsHitTesting(!model.filesCoverTerminal)
-                        .accessibilityHidden(model.filesCoverTerminal)
+                        .allowsHitTesting(!model.inspectorCoversTerminal)
+                        .accessibilityHidden(model.inspectorCoversTerminal)
                         .zIndex(1)
                 }
-                if model.filesCoverTerminal,
-                    let session = model.shownSession
+                if model.inspectorCoversTerminal,
+                    let session = model.shownSession, let inspector = model.terminalInspector
                 {
-                    FilesPane(session: session)
+                    TerminalInspectorPane(inspector: inspector, session: session)
                         .background(.background)
                         .zIndex(2)
                 }

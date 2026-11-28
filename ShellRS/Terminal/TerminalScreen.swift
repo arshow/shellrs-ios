@@ -91,9 +91,15 @@ struct TerminalTitle: View {
 /// The bar's 更多.
 struct TerminalMenu: View {
     let session: TerminalSession
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         Menu("更多", systemImage: "ellipsis.circle") {
+            if !model.isWide {
+                Button("tmux", systemImage: "rectangle.split.2x1") {
+                    model.showsTmux = true
+                }
+            }
             TerminalActions(session: session)
         }
     }

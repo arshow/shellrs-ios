@@ -261,6 +261,38 @@ struct AppModelTests {
         #expect(model.showsFiles)
     }
 
+    @Test func theTerminalInspectorReopensTheLastToolForItsHost() async throws {
+        let wide = AppLayout(width: 900, regular: true)
+        model.updateLayout(wide)
+        let sessions = try await open("a", "b")
+        model.show(sessions[0])
+        model.showsTmux = true
+        #expect(!model.showsFiles)
+        #expect(!model.sidebarVisible)
+        model.toggleTerminalInspector()
+        #expect(model.terminalInspector == nil)
+
+        model.show(sessions[1])
+        model.toggleTerminalInspector()
+        #expect(model.showsFiles)
+        model.show(sessions[0])
+        #expect(model.terminalInspector == nil)
+        model.toggleTerminalInspector()
+        #expect(model.showsTmux)
+
+        model.updateLayout(.compact)
+        #expect(model.inspectorCoversTerminal)
+        #expect(!model.terminalInputAllowed)
+        model.toggleTerminalInspector()
+        #expect(model.showsTmux)
+
+        model.updateLayout(wide)
+        #expect(!model.inspectorCoversTerminal)
+        model.toggleFiles()
+        #expect(model.showsFiles)
+        #expect(!model.showsTmux)
+    }
+
     @Test func syncsReviewOpensWhereTheWindowHasTheSettings() {
         model.updateLayout(AppLayout(width: 1200, regular: true))
         model.reviewSync()

@@ -8082,6 +8082,310 @@
           }
         }
       }
+    },
+    "tmux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tmux"
+          }
+        }
+      }
+    },
+    "tmux 会话已变化，请重新选择。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tmux session changed. Select it again."
+          }
+        }
+      }
+    },
+    "tmux 没有返回结果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tmux did not return a result."
+          }
+        }
+      }
+    },
+    "tmux 返回状态码 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tmux exited with status %lld"
+          }
+        }
+      }
+    },
+    "“%@”中的所有程序都会退出。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All programs in “%@” will stop."
+          }
+        }
+      }
+    },
+    "主机不支持 tmux 面板": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host does not support the tmux pane."
+          }
+        }
+      }
+    },
+    "主机未安装 tmux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tmux is not installed on this host."
+          }
+        }
+      }
+    },
+    "会话操作": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session Actions"
+          }
+        }
+      }
+    },
+    "刷新": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
+    "名称最多 64 个字符，只能使用字母、数字、连字符和下划线，且不能以连字符开头": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use up to 64 letters, digits, hyphens, or underscores. The name cannot start with a hyphen."
+          }
+        }
+      }
+    },
+    "名称留空时由 tmux 自动编号": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave the name blank to let tmux assign a number."
+          }
+        }
+      }
+    },
+    "已有同名会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A session with this name already exists."
+          }
+        }
+      }
+    },
+    "已有名为“%@”的会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A session named “%@” already exists."
+          }
+        }
+      }
+    },
+    "当前会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current Session"
+          }
+        }
+      }
+    },
+    "新建会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Session"
+          }
+        }
+      }
+    },
+    "无法读取 tmux 会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Read tmux Sessions"
+          }
+        }
+      }
+    },
+    "未检测到此终端进入 tmux 会话，请查看终端输出。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not confirm that this terminal attached to a tmux session. Check the terminal output."
+          }
+        }
+      }
+    },
+    "此终端未连接到 tmux 会话。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This terminal is not attached to a tmux session."
+          }
+        }
+      }
+    },
+    "正在连接终端…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting Terminal…"
+          }
+        }
+      }
+    },
+    "没有 tmux 会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tmux Sessions"
+          }
+        }
+      }
+    },
+    "结束 tmux 会话？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End tmux Session?"
+          }
+        }
+      }
+    },
+    "结束会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End Session"
+          }
+        }
+      }
+    },
+    "请先让终端回到 shell 提示符，再试一次。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to the shell prompt and try again."
+          }
+        }
+      }
+    },
+    "退出当前": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detach Current Session"
+          }
+        }
+      }
+    },
+    "连接到 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attach to %@"
+          }
+        }
+      }
+    },
+    "重命名会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename Session"
+          }
+        }
+      }
+    },
+    "%lld 个窗口": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld window"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld windows"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld 个客户端": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld client"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld clients"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "version": "1.0"
