@@ -5,7 +5,7 @@
 <h1 align="center">ShellRS for iOS</h1>
 
 <p align="center">
-  免费、开源的 iPhone / iPad SSH 客户端：主机管理、终端、SFTP 文件、服务器实时状态，以及和电脑上的 ShellRS 端到端加密同步。
+  免费、开源的 iPhone / iPad SSH 客户端：主机管理、终端、SFTP 文件、服务器实时状态、终端旁的 AI 助手，以及和电脑上的 ShellRS 端到端加密同步。
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## 简介
 
-ShellRS for iOS 是跨平台 SSH 客户端 [ShellRS](https://github.com/since2006/shell-rs) 的 iPhone / iPad 版。连接、主机库和同步都在和电脑版相同的 Rust 核心里（shell-rs 的 `crates/shellrs-mobile`，经 UniFFI 生成 Swift 接口），两边共用同一套逻辑和数据格式；终端模拟用 [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm)。
+ShellRS for iOS 是跨平台 SSH 客户端 [ShellRS](https://github.com/since2006/shell-rs) 的 iPhone / iPad 版。连接、主机库、同步和 AI 助手都在和电脑版相同的 Rust 核心里（shell-rs 的 `crates/shellrs-mobile`，经 UniFFI 生成 Swift 接口），两边共用同一套逻辑和数据格式；终端模拟用 [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm)。
 
 主机、分组和凭据保存在本地的 SQLite 数据库里。密码、私钥口令和私钥只存进 iOS 钥匙串，数据库里没有任何秘密。开启同步后，它们经你自己选的存储端到端加密地同步到其他设备。
 
@@ -65,6 +65,14 @@ ShellRS for iOS 是跨平台 SSH 客户端 [ShellRS](https://github.com/since200
 - 用快速查看预览。
 - 传输一次一批，排队进行，可以停止、继续或取消。连接断开时传到一半的批次，终端重连后接着传。
 
+**AI 助手**
+
+- 在终端旁边：iPhone 上盖在终端上，宽窗口里在终端右边。问这台主机的事，它能读终端，在同一个连接上另开通道执行命令、读取文件。
+- 先问不问由你选：每条命令都问、只问危险的，或者都不问。命令也可以插入终端，由你自己执行。
+- 回答用 Markdown 显示，代码可以复制，链接打开前先问。对话保存在本机，每个对话可以单独选模型和批准方式。
+- 用你自己的模型服务：OpenAI、Anthropic，或兼容它们的服务（DeepSeek、你网络里的 Ollama 等）。模型服务会同步到你的其他设备，API Key 存在钥匙串里。
+- 默认关闭，在「设置 › AI 助手」里打开。
+
 **云同步**
 
 - 和 macOS、Windows、Linux 上的 ShellRS 以及你的其他 iPhone、iPad 端到端加密同步，走你自己的 WebDAV（Nextcloud、群晖等）或 S3 存储桶（AWS S3、Cloudflare R2、MinIO、阿里云 OSS、腾讯云 COS 等）。
@@ -74,7 +82,7 @@ ShellRS for iOS 是跨平台 SSH 客户端 [ShellRS](https://github.com/since200
 **iPad 与 iPhone Duo**
 
 - 宽窗口里左边是侧栏菜单（状态、主机、终端、凭据、设置），右边显示选中的页面。较窄的窗口（iPhone、窄的分屏）用标签页。
-- 终端和它的文件左右并排。
+- 终端右侧可切换 SFTP 文件、tmux 会话和 AI 助手。
 - iPhone Duo 的内屏用宽布局，终端避开折痕和摄像头。
 - 折叠、展开和调整窗口大小时，会话、当前页面和没填完的表单都会保留。
 - 主机、搜索、设置和终端都有[键盘快捷键](#键盘快捷键)。
@@ -120,7 +128,7 @@ macOS、Windows、Linux 版到 [shellrs.com/download](https://shellrs.com/downlo
 
 1. 在「主机」页点 +，填写地址、端口、用户名和认证方式，密码会存进钥匙串。
 2. 点主机打开终端。第一次连接时会请你确认主机密钥。
-3. 在终端里点文件夹按钮，经 SFTP 浏览这台主机的文件。
+3. 在终端里点文件夹按钮，经 SFTP 浏览这台主机的文件；点星星按钮问 AI 助手。宽窗口点分栏图标管理 tmux 会话，窄窗口从「更多 › tmux」打开。
 4. 想在「状态」页查看服务器，编辑主机，打开「在状态页面中显示」。
 5. 电脑上已经在用 ShellRS？在电脑的「设置 › 云同步」里点「显示配置码…」，再在手机的「设置 › 云同步 › 加入已有的同步」里扫码，输入同步密码。
 
@@ -134,7 +142,7 @@ macOS、Windows、Linux 版到 [shellrs.com/download](https://shellrs.com/downlo
 | ⌘K | 搜索 |
 | ⌘, | 打开设置 |
 | ⌘B | 显示或隐藏侧栏（宽窗口） |
-| ⌘⌥B | 显示或隐藏终端旁的文件（宽窗口） |
+| ⌘⌥B | 收起右侧栏或恢复这台主机上次使用的工具（宽窗口） |
 | ⌘W | 关闭显示着的终端 |
 | ⌘} / ⌘{ | 下一个 / 上一个终端 |
 | ⌘1 … ⌘8 | 显示第 1 … 8 个终端；⌘9 是最后一个 |
@@ -178,8 +186,9 @@ xcodebuild -project ShellRS.xcodeproj -scheme ShellRS \
 
 - 端口转发
 - Telnet 连接
-- 电脑版右侧栏的其他工具：Docker、系统服务、网络连接、tmux、Kubernetes、历史命令和命令片段
+- 电脑版右侧栏的其他工具：Docker、系统服务、网络连接、Kubernetes、历史命令和命令片段
 - 终端里的 ZMODEM（`rz` / `sz`）
+- 在终端里执行 AI 助手的命令（它的命令另开通道执行）
 
 ## 参与贡献
 

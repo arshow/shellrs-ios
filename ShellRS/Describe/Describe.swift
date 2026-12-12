@@ -95,6 +95,8 @@ enum Describe {
             return String(localized: "私钥未能保存：\(detail)")
         case .Secret(let problem):
             return secret(problem)
+        case .AiProvider(let problem):
+            return aiProvider(problem)
         case .Closed:
             return String(localized: "已关闭")
         case .Internal(let detail):
@@ -117,6 +119,10 @@ enum Describe {
             String(localized: "请输入代理地址")
         case .proxyPort:
             String(localized: "代理端口必须是 1 到 65535 之间的数字")
+        case .proxyCommand:
+            String(localized: "请填写代理命令")
+        case .proxyCommandNeedsSsh:
+            String(localized: "只有 SSH 主机能经代理命令连接")
         }
     }
 
@@ -221,7 +227,7 @@ enum Describe {
         case .proxy(let error):
             proxy(error)
         case .route(let error):
-            route(error)
+            route(error, rest: rest)
         case .missingCredential(let need):
             missing(need)
         case .passwordWanted:
@@ -389,7 +395,7 @@ enum Describe {
 
     /// Where on the way the connection failed; what went wrong there is the
     /// next link.
-    private static func route(_ failure: RouteFailure) -> String {
+    private static func route(_ failure: RouteFailure, rest: ArraySlice<FailureLink>) -> String {
         switch failure {
         case .jumpDeleted(let number):
             return String(localized: "第 \(String(number)) 台跳板主机已被删除，请编辑这台主机的连接方式")
@@ -411,6 +417,22 @@ enum Describe {
             return String(localized: "无法连接代理服务器 \(host):\(String(port))")
         case .proxy:
             return String(localized: "代理服务器")
+        // What the command said is the reason; what the login made of its
+        // going away is not.
+        case .proxyCommand:
+            return String(localized: "无法启动代理命令：\(chain(rest))")
+        case .proxyCommandExited(let code?, let output) where !output.isEmpty:
+            return String(localized: "代理命令已退出（退出码 \(String(code))）：\(output)")
+        case .proxyCommandExited(let code?, _):
+            return String(localized: "代理命令已退出（退出码 \(String(code))），没有输出")
+        case .proxyCommandExited(nil, let output) where !output.isEmpty:
+            return String(localized: "代理命令被结束：\(output)")
+        case .proxyCommandExited(nil, _):
+            return String(localized: "代理命令被结束，没有输出")
+        case .proxyCommandUnsafe(let token):
+            return String(localized: "地址或用户名里有空格或特殊字符，不能代入代理命令里的 \("%" + token)")
+        case .proxyCommandUnsupported:
+            return String(localized: "这台主机经代理命令连接，手机上不能运行代理命令，请在电脑上连接")
         }
     }
 
@@ -445,6 +467,8 @@ enum Describe {
             String(localized: "服务器拒绝执行命令")
         case .execTimeout:
             String(localized: "命令超时")
+        case .execLost:
+            String(localized: "命令结束前连接断开了")
         case .sftpRefused:
             String(localized: "服务器没有开启 SFTP")
         case .sftpTimeout:

@@ -22,6 +22,18 @@ struct AppLayoutTests {
         #expect(AppLayout(width: 721, regular: true).fitsFilesBesideTerminal)
     }
 
+    /// AI 助手 is wider than the files, as on the desktop: it needs more
+    /// room beside the terminal, and more still with the sidebar.
+    @Test func theAssistantNeedsMoreRoomThanTheFiles() {
+        let assistant = AppLayout.assistantMinimum
+        #expect(!AppLayout(width: 760, regular: true).fitsBesideTerminal(pane: assistant))
+        #expect(AppLayout(width: 761, regular: true).fitsBesideTerminal(pane: assistant))
+        #expect(!AppLayout(width: 981, regular: true).showsSidebar(requested: true, pane: assistant))
+        #expect(AppLayout(width: 982, regular: true).showsSidebar(requested: true, pane: assistant))
+        #expect(AppLayout(width: 981, regular: true).showsSidebar(requested: true, pane: nil))
+        #expect(!AppLayout.compact.fitsBesideTerminal(pane: assistant))
+    }
+
     @Test func aTerminalAvoidsHorizontalAndVerticalFolds() {
         let bounds = CGRect(x: 0, y: 0, width: 800, height: 600)
         let horizontal = CGRect(x: 0, y: 280, width: 800, height: 40)

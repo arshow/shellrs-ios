@@ -13,6 +13,7 @@ enum AppSheet: Identifiable {
     case transfers(FilesModel)
     case downloads(FilesModel)
     case file(FilesModel, FileShown)
+    case aiProvider(ProviderEditor.Subject)
 
     var id: String {
         switch self {
@@ -24,6 +25,7 @@ enum AppSheet: Identifiable {
         case .transfers(let files): "transfers:\(ObjectIdentifier(files))"
         case .downloads(let files): "downloads:\(ObjectIdentifier(files))"
         case .file(let files, let file): "file:\(ObjectIdentifier(files)):\(file.path)"
+        case .aiProvider(let subject): "aiProvider:\(subject.id)"
         }
     }
 }
@@ -54,6 +56,7 @@ struct AppSheetView: View {
             }
         case .file(let files, let file):
             FileInfoView(files: files, file: file) { model.sheet = nil }
+        case .aiProvider(let subject): ProviderEditor(subject: subject)
         }
     }
 }

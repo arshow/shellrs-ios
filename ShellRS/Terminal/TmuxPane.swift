@@ -211,7 +211,7 @@ struct TmuxPane: View {
             guard await tmux.perform(action), returnsToTerminal,
                   model.shownSession === session, model.showsTmux
             else { return }
-            if model.inspectorCoversTerminal {
+            if model.sideToolCoversTerminal {
                 model.showsTmux = false
             }
             session.surface.focusForKeyboard()

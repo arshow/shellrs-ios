@@ -5,10 +5,11 @@ import SwiftUI
 enum SettingsRoute: Hashable {
     case credentials
     case sync
+    case assistant
 }
 
 /// The settings: the ads, the credentials (a narrow window's: a wide one
-/// has them in its sidebar), sync, and what the app is.
+/// has them in its sidebar), sync, AI 助手, and what the app is.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.wideWindow) private var wide
@@ -41,6 +42,15 @@ struct SettingsView: View {
                             SyncSummary(sync: model.sync)
                         } label: {
                             Label("云同步", systemImage: "arrow.triangle.2.circlepath.icloud")
+                        }
+                    }
+                    NavigationLink(value: SettingsRoute.assistant) {
+                        LabeledContent {
+                            Text(
+                                model.assistant.enabled
+                                    ? String(localized: "已启用") : String(localized: "未启用"))
+                        } label: {
+                            Label("AI 助手", systemImage: "sparkles")
                         }
                     }
                 }
@@ -100,6 +110,8 @@ struct SettingsView: View {
                     CredentialList()
                 case .sync:
                     SyncView(sync: model.sync)
+                case .assistant:
+                    AssistantSettingsView(assistant: model.assistant)
                 }
             }
         }

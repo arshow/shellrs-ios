@@ -40,6 +40,9 @@ struct HostEditor: View {
         case direct
         case jump
         case proxy
+        /// The desktop's: a phone keeps one a host has, and offers none to a
+        /// host without.
+        case proxyCommand
     }
 
     let subject: Subject
@@ -66,6 +69,7 @@ struct HostEditor: View {
     @State private var proxyUser = ""
     @State private var proxyPassword = ""
     @State private var savedProxyPassword: String?
+    @State private var proxyCommand = ""
     @State private var group: UInt64?
     @State private var notes = ""
     /// Whether 状态 shows the host, once switched here; it says so as it
@@ -113,6 +117,9 @@ struct HostEditor: View {
                 _proxyAddress = State(initialValue: proxy.host)
                 _proxyPort = State(initialValue: String(proxy.port))
                 _proxyUser = State(initialValue: proxy.user ?? "")
+            case .proxyCommand(let command):
+                _routeKind = State(initialValue: .proxyCommand)
+                _proxyCommand = State(initialValue: command)
             }
         }
     }
@@ -297,7 +304,7 @@ struct HostEditor: View {
         [
             "\(kind)", address, port, user, "\(auth)", credential.map(String.init) ?? "",
             password, "\(routeKind)", jumps.map { $0.map(String.init) ?? "-" }.joined(separator: ","),
-            "\(proxyKind)", proxyAddress, proxyPort, proxyUser, proxyPassword,
+            "\(proxyKind)", proxyAddress, proxyPort, proxyUser, proxyPassword, proxyCommand,
         ]
     }
 
@@ -436,6 +443,9 @@ struct HostEditor: View {
                 Text("直接连接").tag(RouteKind.direct)
                 Text("SSH 跳板").tag(RouteKind.jump)
                 Text("代理连接").tag(RouteKind.proxy)
+                if hadProxyCommand {
+                    Text("代理命令").tag(RouteKind.proxyCommand)
+                }
             }
             switch routeKind {
             case .direct:
@@ -469,6 +479,11 @@ struct HostEditor: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 LabeledTextField("密码", text: $proxyPassword, prompt: Text("可选"), secure: true)
+            case .proxyCommand:
+                TextField("命令", text: $proxyCommand, axis: .vertical)
+                    .font(.body.monospaced())
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
             }
         } footer: {
             switch routeKind {
@@ -484,6 +499,8 @@ struct HostEditor: View {
                 }
             case .proxy:
                 Text("目标地址由代理服务器解析；代理不需要认证时，用户名和密码留空。")
+            case .proxyCommand:
+                Text("同 OpenSSH 的 ProxyCommand，在电脑上设置。手机上不能运行代理命令，这台主机只能在电脑上连接。")
             }
         }
     }
@@ -605,10 +622,21 @@ struct HostEditor: View {
         }
     }
 
+    /// Whether the host had a proxy command when the form opened: only then
+    /// is it offered.
+    private var hadProxyCommand: Bool {
+        if case .proxyCommand = subject.host?.route {
+            return true
+        }
+        return false
+    }
+
     private var hostRoute: HostRoute {
         switch routeKind {
         case .direct:
             return .direct
+        case .proxyCommand:
+            return .proxyCommand(command: proxyCommand.trimmingCharacters(in: .whitespacesAndNewlines))
         case .jump:
             return .jump(hosts: jumps)
         case .proxy:

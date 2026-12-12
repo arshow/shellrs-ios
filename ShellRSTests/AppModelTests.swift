@@ -269,28 +269,103 @@ struct AppModelTests {
         model.showsTmux = true
         #expect(!model.showsFiles)
         #expect(!model.sidebarVisible)
-        model.toggleTerminalInspector()
-        #expect(model.terminalInspector == nil)
+        model.toggleRightSidebar()
+        #expect(model.sideTool == nil)
 
         model.show(sessions[1])
-        model.toggleTerminalInspector()
+        model.toggleRightSidebar()
         #expect(model.showsFiles)
         model.show(sessions[0])
-        #expect(model.terminalInspector == nil)
-        model.toggleTerminalInspector()
+        #expect(model.sideTool == nil)
+        model.toggleRightSidebar()
         #expect(model.showsTmux)
 
         model.updateLayout(.compact)
-        #expect(model.inspectorCoversTerminal)
+        #expect(model.sideToolCoversTerminal)
         #expect(!model.terminalInputAllowed)
-        model.toggleTerminalInspector()
+        model.toggleRightSidebar()
         #expect(model.showsTmux)
 
         model.updateLayout(wide)
-        #expect(!model.inspectorCoversTerminal)
+        #expect(!model.sideToolCoversTerminal)
+        model.toggleAssistant()
+        #expect(model.showsAssistant)
+        #expect(!model.showsTmux)
+        model.showsTmux = true
+        #expect(!model.showsAssistant)
         model.toggleFiles()
         #expect(model.showsFiles)
         #expect(!model.showsTmux)
+    }
+
+    @Test func theAssistantTakesTheFilesPlaceBesideATerminal() async throws {
+        model.updateLayout(AppLayout(width: 1200, regular: true))
+        _ = try await open("a")
+        model.toggleFiles()
+        model.toggleAssistant()
+        // One at a time, as the desktop's right sidebar.
+        #expect(model.showsAssistant)
+        #expect(!model.showsFiles)
+        #expect(!model.sideToolCoversTerminal)
+        #expect(model.sidebarVisible)
+        model.toggleAssistant()
+        #expect(model.sideTool == nil)
+        // ⌘⌥B restores the tool that was open.
+        model.toggleAssistant()
+        model.toggleRightSidebar()
+        #expect(model.sideTool == nil)
+        model.toggleRightSidebar()
+        #expect(model.showsAssistant)
+
+        // No room for the sidebar beside it: the sidebar steps aside, and
+        // asked for, the assistant goes.
+        model.showsAssistant = true
+        model.updateLayout(AppLayout(width: 900, regular: true))
+        #expect(!model.sidebarVisible)
+        #expect(!model.sideToolCoversTerminal)
+        model.setSidebarVisible(true)
+        #expect(model.sidebarVisible)
+        #expect(model.sideTool == nil)
+
+        // No room beside the terminal: it covers it, which takes no keys.
+        model.showsAssistant = true
+        model.updateLayout(AppLayout(width: 700, regular: true))
+        #expect(model.sideToolCoversTerminal)
+        #expect(!model.filesCoverTerminal)
+        #expect(!model.terminalInputAllowed)
+        // A narrow window shows it over the terminal, the same conversation.
+        model.updateLayout(.compact)
+        #expect(model.sideToolCoversTerminal)
+        model.showsAssistant = false
+        #expect(!model.sideToolCoversTerminal)
+        #expect(model.terminalInputAllowed)
+    }
+
+    @Test func theAssistantsSettingsOpenWhereTheWindowHasThem() async throws {
+        let a = try await open("a")[0]
+        model.showsAssistant = true
+        model.openAssistantSettings()
+        // A narrow window puts the terminal away first.
+        #expect(!model.terminalPresented)
+        #expect(model.tab == .settings)
+        #expect(model.settingsPath == [.assistant])
+
+        model.updateLayout(AppLayout(width: 1200, regular: true))
+        model.show(a)
+        model.openAssistantSettings()
+        #expect(model.terminalPresented)
+        #expect(model.tab == .settings)
+        #expect(!model.terminalShown)
+        #expect(model.settingsPath == [.assistant])
+    }
+
+    @Test func closingATerminalEndsItsConversation() async throws {
+        let a = try await open("a")[0]
+        let chat = a.openAssistant(model.assistant) { nil }
+        #expect(a.openAssistant(model.assistant) { nil } === chat)
+        model.close(a)
+        #expect(!chat.busy)
+        #expect(model.sessions.isEmpty)
     }
 
     @Test func syncsReviewOpensWhereTheWindowHasTheSettings() {

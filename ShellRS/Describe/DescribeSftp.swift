@@ -11,6 +11,10 @@ extension Describe {
         case .sftp(.listFailed), .sftp(.deleteFailed), .upload(.failed), .download(.failed),
             .edit(.interrupted):
             true
+        // A proxy command's own words, or its start's reason, say why.
+        case .route(.proxyCommand), .route(.proxyCommandExited), .route(.proxyCommandUnsafe),
+            .route(.proxyCommandUnsupported):
+            true
         default:
             false
         }

@@ -414,6 +414,96 @@ struct ServerTests {
         session.disconnect()
     }
 
+    /// AI 助手 on the terminal's connection, with a model service on this
+    /// computer calling the tools: a command runs beside the shell (nothing
+    /// of it in the terminal) in the folder asked, a dangerous one is asked
+    /// about and, remembered, the next of its programs is not, a file is
+    /// read, stopping ends a command running, and after a reconnect the
+    /// conversation goes on with a new session on the new connection.
+    @Test func theAssistantRunsCommandsBesideTheShell() async throws {
+        let server = try #require(TestServer.address)
+        let service = try FakeModelService()
+        let store = test.core.store()
+        let id = try await store.addHost(
+            draft: draft(address: server.address, port: server.port, user: TestServer.user),
+            password: .set(value: TestServer.password), proxyPassword: .keep)
+        let session = TerminalSession(host: try #require(store.host(id: id)), core: test.core)
+        session.start()
+        _ = try await trustEachKey(session)
+        try await waitUntil("the shell starts") { session.state == .connected }
+        let defaults = try #require(UserDefaults(suiteName: "ServerTests.\(UUID().uuidString)"))
+        defaults.set(true, forKey: "assistantEnabled")
+        let assistant = AssistantModel(core: test.core, store: store, defaults: defaults)
+        try await assistant.save(
+            publicId: nil,
+            draft: AiProviderDraft(name: "Fake", protocol: .openAi, baseUrl: service.baseUrl, models: ["fake"]),
+            apiKey: nil)
+        let chat = session.openAssistant(assistant) { nil }
+
+        // Its output, not its words: printf writes what the command line
+        // does not say.
+        service.tool(
+            "c1", "run_command",
+            ["command": "pwd; printf 'out-%s\\n' 42; ls /no-such-folder", "cwd": "/tmp"])
+        service.text("ok")
+        #expect(chat.send("where?"))
+        try await waitUntil("the turn ends") { !chat.busy }
+        let ran = service.requests[1].sent
+        #expect(ran.contains("/tmp") && ran.contains("out-42") && ran.contains("no-such-folder"), "\(ran)")
+        #expect(ran.contains("exit code: 1"), "\(ran)")
+        #expect(!session.surface.text.contains("out-42"))
+
+        // 帮我批准: a deletion is asked about; remembered, the next deletion
+        // runs unasked.
+        service.tool("c2", "run_command", ["command": "rm -f /tmp/shellrs-a"])
+        service.tool("c3", "run_command", ["command": "rm -f /tmp/shellrs-b"])
+        service.text("cleaned")
+        #expect(chat.send("clean up"))
+        try await waitUntil("asked") { chat.calls.values.contains { $0.phase == .asking } }
+        let asked = try #require(chat.calls.first { $0.value.phase == .asking })
+        #expect(asked.value.dangerous)
+        chat.approve(asked.key, remember: true)
+        try await waitUntil("the turn ends") { !chat.busy }
+        let unasked = try #require(
+            chat.calls.first {
+                $0.value.call == .runCommand(command: "rm -f /tmp/shellrs-b", cwd: nil, timeoutSeconds: 60)
+            })
+        #expect(!unasked.value.needsApproval)
+        #expect(chat.results[unasked.key]?.status == .ok)
+
+        service.tool("c4", "read_file", ["path": "/etc/os-release"])
+        service.text("Alpine it is")
+        #expect(chat.send("which system?"))
+        try await waitUntil("the turn ends") { !chat.busy }
+        #expect(service.requests.last?.sent.contains("Alpine Linux") == true)
+
+        service.tool("c5", "run_command", ["command": "sleep 30", "timeout": 120])
+        #expect(chat.send("wait a while"))
+        try await waitUntil("the command runs") { chat.calls.values.contains { $0.phase == .running } }
+        chat.stop()
+        try await waitUntil("stopped") { !chat.busy }
+        guard case .ended(.stopped, _) = chat.status else {
+            Issue.record("not stopped: \(String(describing: chat.status))")
+            return
+        }
+        let slept = try #require(chat.messages.flatMap(\.calls).first { $0.input.contains("sleep 30") })
+        #expect(chat.results[slept.id]?.status == .cancelled)
+
+        // The terminal comes back on another connection: the conversation
+        // goes on there.
+        session.disconnect()
+        session.start()
+        try await waitUntil("the shell starts again") { session.state == .connected }
+        service.tool("c6", "run_command", ["command": "printf 'back-%s\\n' 42"])
+        service.text("still here")
+        #expect(chat.send("again"))
+        try await waitUntil("the turn ends") { !chat.busy }
+        #expect(service.requests.last?.sent.contains("back-42") == true)
+        #expect(chat.messages.last?.text == "still here")
+        #expect(chat.history().count == 1)
+        session.disconnect()
+    }
+
     /// Trusts each key the login asks about until it ends asking; whose
     /// each was: a jump host's name, or `nil` for the host itself.
     private func trustEachKey(_ session: TerminalSession) async throws -> [String?] {

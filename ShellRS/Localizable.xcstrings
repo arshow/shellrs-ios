@@ -1939,6 +1939,16 @@
         }
       }
     },
+    "功能键": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Function Keys"
+          }
+        }
+      }
+    },
     "加入同步": {
       "localizations": {
         "en": {
@@ -8079,6 +8089,1518 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ busy"
+          }
+        }
+      }
+    },
+    "AI 助手": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI assistant"
+          }
+        }
+      }
+    },
+    "已启用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "启用 AI 助手": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable AI assistant"
+          }
+        }
+      }
+    },
+    "打开后才能在 SSH 终端旁使用 AI 助手：它读取终端，按批准方式在这台主机上执行命令、读取文件。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on to use the AI assistant beside SSH terminals: it reads the terminal, and runs commands and reads files on the host as you approve."
+          }
+        }
+      }
+    },
+    "模型服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model services"
+          }
+        }
+      }
+    },
+    "新建模型服务…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New model service…"
+          }
+        }
+      }
+    },
+    "还没有模型服务。添加 Anthropic、OpenAI 或兼容它们的服务，如 DeepSeek、电脑上的 Ollama。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s no model service yet. Add Anthropic, OpenAI or a service compatible with them, such as DeepSeek or Ollama on a computer."
+          }
+        }
+      }
+    },
+    "模型服务和它们的 API Key 开启同步时会同步到其他设备。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model services and their API keys sync to your other devices with sync on."
+          }
+        }
+      }
+    },
+    "%@ · %lld 个模型 · %@": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@ · %lld model · %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%@ · %lld models · %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "默认模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default model"
+          }
+        }
+      }
+    },
+    "新对话用这个模型，每个对话里也可以换。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New conversations use this model. Each conversation can change it."
+          }
+        }
+      }
+    },
+    "批准方式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approval"
+          }
+        }
+      }
+    },
+    "请求批准": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask for approval"
+          }
+        }
+      }
+    },
+    "执行每条命令、读取每个文件前都先问。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask before every command and every file read."
+          }
+        }
+      }
+    },
+    "帮我批准": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approve for me"
+          }
+        }
+      }
+    },
+    "直接执行，只有删除、改写、停止、重启这类危险的命令才问。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run without asking, except dangerous commands such as deleting, overwriting, stopping or rebooting."
+          }
+        }
+      }
+    },
+    "完全访问权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full access"
+          }
+        }
+      }
+    },
+    "什么都不问，危险的命令也直接执行。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never ask, dangerous commands included."
+          }
+        }
+      }
+    },
+    "改为完全访问权限？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to full access?"
+          }
+        }
+      }
+    },
+    "模型执行任何命令、读取任何文件都不再询问，包括删除文件、停止服务和重启。服务器上的内容可能诱导模型做这些事。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model then runs any command and reads any file without asking, deleting files, stopping services and rebooting included. What’s on the server can lead the model to do these things."
+          }
+        }
+      }
+    },
+    "改为完全访问权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to full access"
+          }
+        }
+      }
+    },
+    "对话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations"
+          }
+        }
+      }
+    },
+    "对话只存在这台设备上，不同步。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations are kept on this device only and don’t sync."
+          }
+        }
+      }
+    },
+    "删除全部对话…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all conversations…"
+          }
+        }
+      }
+    },
+    "删除全部对话？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all conversations?"
+          }
+        }
+      }
+    },
+    "这台设备上保存的 AI 助手对话都会删除，不能恢复。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every AI assistant conversation saved on this device is deleted. This can’t be undone."
+          }
+        }
+      }
+    },
+    "删除全部对话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all conversations"
+          }
+        }
+      }
+    },
+    "删除模型服务「%@」？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the model service “%@”?"
+          }
+        }
+      }
+    },
+    "它的 API Key 也会从钥匙串删除，开启同步时其他设备上的也会删除。用过它的对话还在。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its API key is deleted from the keychain too, and from your other devices with sync on. Conversations that used it stay."
+          }
+        }
+      }
+    },
+    "新建模型服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New model service"
+          }
+        }
+      }
+    },
+    "编辑模型服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit model service"
+          }
+        }
+      }
+    },
+    "如 DeepSeek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For example, DeepSeek"
+          }
+        }
+      }
+    },
+    "预设": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preset"
+          }
+        }
+      }
+    },
+    "通义千问": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qwen"
+          }
+        }
+      }
+    },
+    "智谱 GLM": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zhipu GLM"
+          }
+        }
+      }
+    },
+    "豆包": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doubao"
+          }
+        }
+      }
+    },
+    "硅基流动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SiliconFlow"
+          }
+        }
+      }
+    },
+    "自定义": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        }
+      }
+    },
+    "接口类型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API type"
+          }
+        }
+      }
+    },
+    "请求发到 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requests go to %@"
+          }
+        }
+      }
+    },
+    "请求发到地址后面加 %@；地址里已有版本号（如 /v1、/v4）时不再加 /v1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requests go to the address followed by %@, without its /v1 when the address already has a version such as /v1 or /v4"
+          }
+        }
+      }
+    },
+    "API Key": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key"
+          }
+        }
+      }
+    },
+    "本地服务可以不填": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not needed for a local service"
+          }
+        }
+      }
+    },
+    "留空则保持原来的 API Key": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave empty to keep the API key"
+          }
+        }
+      }
+    },
+    "模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Models"
+          }
+        }
+      }
+    },
+    "模型名称": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model name"
+          }
+        }
+      }
+    },
+    "还没有模型。点「添加模型」填写，或点「刷新模型」从服务读取。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No models yet. Add one, or read them from the service with Refresh models."
+          }
+        }
+      }
+    },
+    "添加模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add model"
+          }
+        }
+      }
+    },
+    "刷新模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh models"
+          }
+        }
+      }
+    },
+    "正在读取模型…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading models…"
+          }
+        }
+      }
+    },
+    "服务列出 %lld 个模型，新加了 %lld 个": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service lists %#@n@. %2$lld added"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg model"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg models"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "服务列出 %lld 个模型，只加常用系列的最新一代：%lld 个里新加了 %lld 个": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service lists %#@n@. Only the newest of common families are added; of %2$lld, %3$lld new"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg model"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg models"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "服务列出 %lld 个模型，没有常用系列的，请自己填写": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The service lists %lld model, not of a common family. Type the ones you use"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The service lists %lld models, none of a common family. Type the ones you use"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "服务没有列出模型，请自己填写": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service lists no models. Type the ones you use"
+          }
+        }
+      }
+    },
+    "这个服务不提供模型列表，请自己填写": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This service doesn’t list its models. Type the ones you use"
+          }
+        }
+      }
+    },
+    "正在测试…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testing…"
+          }
+        }
+      }
+    },
+    "连接成功，%@ 可以使用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected. %@ works"
+          }
+        }
+      }
+    },
+    "用第一个模型发一次简短的请求，不保存。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sends one short request with the first model, saving nothing."
+          }
+        }
+      }
+    },
+    "请填写名称": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a name"
+          }
+        }
+      }
+    },
+    "请填写以 http:// 或 https:// 开头的地址": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter an address that starts with http:// or https://"
+          }
+        }
+      }
+    },
+    "请至少添加一个模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add at least one model"
+          }
+        }
+      }
+    },
+    "API Key 被拒绝：检查 Key 是否正确、是否有权使用这个模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The API key was rejected. Check that it’s right and allowed to use this model"
+          }
+        }
+      }
+    },
+    "地址或模型名不对": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The address or the model name is wrong"
+          }
+        }
+      }
+    },
+    "账户余额或额度用完了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The account is out of balance or quota"
+          }
+        }
+      }
+    },
+    "请求太频繁，稍后再试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many requests. Try again later"
+          }
+        }
+      }
+    },
+    "模型服务繁忙，稍后再试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model service is busy. Try again later"
+          }
+        }
+      }
+    },
+    "对话太长，模型装不下，请新建对话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The conversation is too long for the model. Start a new conversation"
+          }
+        }
+      }
+    },
+    "模型服务拒绝了这个请求": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model service refused the request"
+          }
+        }
+      }
+    },
+    "模型服务出错了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model service failed"
+          }
+        }
+      }
+    },
+    "连不上模型服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t reach the model service"
+          }
+        }
+      }
+    },
+    "模型服务响应超时": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model service took too long to answer"
+          }
+        }
+      }
+    },
+    "模型服务的回答看不懂：检查地址和接口类型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model service’s answer couldn’t be read. Check the address and the API type"
+          }
+        }
+      }
+    },
+    "对话未能保存：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the conversation: %@"
+          }
+        }
+      }
+    },
+    "这个对话已经不在了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation is gone"
+          }
+        }
+      }
+    },
+    "这个模型服务已经删除了，请换一个模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model service was deleted. Choose another model"
+          }
+        }
+      }
+    },
+    "终端没有连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected"
+          }
+        }
+      }
+    },
+    "AI 助手现在不可用：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI assistant isn’t available now: %@"
+          }
+        }
+      }
+    },
+    "模型拒绝了这个请求。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model declined this request."
+          }
+        }
+      }
+    },
+    "已停止。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped."
+          }
+        }
+      }
+    },
+    "这一轮已经执行了很多步，要继续吗？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This turn has taken many steps. Continue?"
+          }
+        }
+      }
+    },
+    "回答达到了长度上限，可以让它继续。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The answer reached its length limit. You can let it continue."
+          }
+        }
+      }
+    },
+    "这个对话太长了，模型装不下。请新建一个对话。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation is too long for the model. Start a new conversation."
+          }
+        }
+      }
+    },
+    "Simplified Chinese": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "assistant.continue": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        }
+      }
+    },
+    "assistant.send": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送"
+          }
+        }
+      }
+    },
+    "问问这台主机的事…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask about this host…"
+          }
+        }
+      }
+    },
+    "正在思考…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinking…"
+          }
+        }
+      }
+    },
+    "推理过程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reasoning"
+          }
+        }
+      }
+    },
+    "新建对话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New conversation"
+          }
+        }
+      }
+    },
+    "新对话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New conversation"
+          }
+        }
+      }
+    },
+    "（未命名）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Untitled)"
+          }
+        }
+      }
+    },
+    "历史对话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations"
+          }
+        }
+      }
+    },
+    "这台主机还没有对话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No conversations about this host yet"
+          }
+        }
+      }
+    },
+    "删除对话「%@」？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the conversation “%@”?"
+          }
+        }
+      }
+    },
+    "只删除这台设备上的这个对话，不能恢复。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only this conversation on this device is deleted. This can’t be undone."
+          }
+        }
+      }
+    },
+    "跳到最新": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump to latest"
+          }
+        }
+      }
+    },
+    "复制": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "AI 助手还没有启用。到「设置 › AI 助手」添加模型服务，再打开「启用 AI 助手」。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI assistant is off. In Settings › AI assistant, add a model service, then turn on Enable AI assistant."
+          }
+        }
+      }
+    },
+    "还没有模型服务。添加一个，就能在这里问这台主机的事。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s no model service yet. Add one to ask about this host here."
+          }
+        }
+      }
+    },
+    "添加模型服务…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add model service…"
+          }
+        }
+      }
+    },
+    "重试中（%@/%@）…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retrying (%1$@/%2$@)…"
+          }
+        }
+      }
+    },
+    "应如何批准 AI 助手的操作？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How should actions be approved?"
+          }
+        }
+      }
+    },
+    "%@ tokens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tokens"
+          }
+        }
+      }
+    },
+    "用量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage"
+          }
+        }
+      }
+    },
+    "这个模型服务没有返回用量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model service doesn’t report usage"
+          }
+        }
+      }
+    },
+    "输入 %@ · 输出 %@ · 缓存读取 %@ · 缓存写入 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input %1$@ · output %2$@ · cache read %3$@ · cache write %4$@"
+          }
+        }
+      }
+    },
+    "上下文 %@ / %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context %1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "终端没有连接，连上后才能问": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Connect it to ask"
+          }
+        }
+      }
+    },
+    "读取终端最后 %lld 行": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read the terminal’s last %lld line"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read the terminal’s last %lld lines"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "读取文件 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read %@"
+          }
+        }
+      }
+    },
+    "等你确认": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for you"
+          }
+        }
+      }
+    },
+    "已拒绝": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Declined"
+          }
+        }
+      }
+    },
+    "已取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
+          }
+        }
+      }
+    },
+    "%@ · 后台执行，另开一个通道，不打扰终端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · in the background, on a channel of its own beside the terminal"
+          }
+        }
+      }
+    },
+    "目录：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder: %@"
+          }
+        }
+      }
+    },
+    "这条命令可能删除、改写或停止服务器上的东西，请看清再执行。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This command may delete, overwrite or stop things on the server. Check it before you run it."
+          }
+        }
+      }
+    },
+    "这个文件可能有密码、密钥这类机密，请看清再读取。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file may hold secrets such as passwords or keys. Check it before it’s read."
+          }
+        }
+      }
+    },
+    "执行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run"
+          }
+        }
+      }
+    },
+    "读取": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read"
+          }
+        }
+      }
+    },
+    "拒绝": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decline"
+          }
+        }
+      }
+    },
+    "执行，本对话不再问相似命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run and don’t ask again here about similar commands"
+          }
+        }
+      }
+    },
+    "之后本对话里的 %@ 命令都直接执行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later %@ commands in this conversation run without asking"
+          }
+        }
+      }
+    },
+    "执行，本对话不再问这条命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run and don’t ask again here about this command"
+          }
+        }
+      }
+    },
+    "读取，本对话不再问这个文件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read and don’t ask again here about this file"
+          }
+        }
+      }
+    },
+    "插入终端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insert into terminal"
+          }
+        }
+      }
+    },
+    "终端里正在运行全屏程序，先退出它": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A full-screen program is running in the terminal. Quit it first"
+          }
+        }
+      }
+    },
+    "这是一条多行命令，在这个终端里不能插入，只能执行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a multi-line command, which this terminal can only run, not take on its line"
+          }
+        }
+      }
+    },
+    "打开这个链接？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open this link?"
+          }
+        }
+      }
+    },
+    "打开": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "代理命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proxy command"
+          }
+        }
+      }
+    },
+    "命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command"
+          }
+        }
+      }
+    },
+    "同 OpenSSH 的 ProxyCommand，在电脑上设置。手机上不能运行代理命令，这台主机只能在电脑上连接。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Like OpenSSH’s ProxyCommand, set up on a computer. A phone can’t run proxy commands, so this host connects from a computer only."
+          }
+        }
+      }
+    },
+    "请填写代理命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a proxy command"
+          }
+        }
+      }
+    },
+    "只有 SSH 主机能经代理命令连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only SSH hosts can connect through a proxy command"
+          }
+        }
+      }
+    },
+    "无法启动代理命令：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start the proxy command: %@"
+          }
+        }
+      }
+    },
+    "代理命令已退出（退出码 %@）：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proxy command exited with code %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "代理命令已退出（退出码 %@），没有输出": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proxy command exited with code %@ and printed nothing"
+          }
+        }
+      }
+    },
+    "代理命令被结束：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proxy command was stopped: %@"
+          }
+        }
+      }
+    },
+    "代理命令被结束，没有输出": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The proxy command was stopped and printed nothing"
+          }
+        }
+      }
+    },
+    "地址或用户名里有空格或特殊字符，不能代入代理命令里的 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The address or username has spaces or special characters, so it can’t go into %@ in the proxy command"
+          }
+        }
+      }
+    },
+    "这台主机经代理命令连接，手机上不能运行代理命令，请在电脑上连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host connects through a proxy command, which can’t run on a phone: connect from a computer"
+          }
+        }
+      }
+    },
+    "命令结束前连接断开了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection closed before the command finished"
           }
         }
       }

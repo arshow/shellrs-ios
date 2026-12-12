@@ -6,6 +6,8 @@ struct AppLayout: Equatable {
     static let sidebarMinimum = 220.0
     static let terminalMinimum = 400.0
     static let filesMinimum = 320.0
+    /// AI 助手 beside a terminal: wider than the files, as the desktop's.
+    static let assistantMinimum = 360.0
     static let divider = 1.0
 
     let width: Double
@@ -17,18 +19,32 @@ struct AppLayout: Equatable {
         regular && width >= Self.sidebarMinimum + Self.terminalMinimum + Self.divider
     }
 
+    /// The sidebar, a terminal and a pane `pane` wide beside it, side by side.
+    func fitsThreeColumns(pane: Double) -> Bool {
+        isWide && width >= Self.sidebarMinimum + Self.terminalMinimum + pane + 2 * Self.divider
+    }
+
+    /// A terminal and a pane `pane` wide beside it, the sidebar put away.
+    func fitsBesideTerminal(pane: Double) -> Bool {
+        isWide && width >= Self.terminalMinimum + pane + Self.divider
+    }
+
     var fitsThreeColumns: Bool {
-        isWide
-            && width >= Self.sidebarMinimum + Self.terminalMinimum
-                + Self.filesMinimum + 2 * Self.divider
+        fitsThreeColumns(pane: Self.filesMinimum)
     }
 
     var fitsFilesBesideTerminal: Bool {
-        isWide && width >= Self.terminalMinimum + Self.filesMinimum + Self.divider
+        fitsBesideTerminal(pane: Self.filesMinimum)
+    }
+
+    /// Whether the sidebar shows: asked for, and with room for it beside the
+    /// pane `pane` wide that shows, if one does.
+    func showsSidebar(requested: Bool, pane: Double?) -> Bool {
+        isWide && requested && (pane.map(fitsThreeColumns(pane:)) ?? true)
     }
 
     func showsSidebar(requested: Bool, filesShown: Bool) -> Bool {
-        isWide && requested && (!filesShown || fitsThreeColumns)
+        showsSidebar(requested: requested, pane: filesShown ? Self.filesMinimum : nil)
     }
 }
 

@@ -30,6 +30,12 @@ struct TerminalScreen: View {
                         .disabled(session.files == nil && session.isClosed)
                     }
                     ToolbarItem(placement: .primaryAction) {
+                        Button("AI 助手", systemImage: "sparkles") {
+                            model.showsAssistant = true
+                        }
+                        .disabled(session.assistant == nil && session.isClosed)
+                    }
+                    ToolbarItem(placement: .primaryAction) {
                         TerminalMenu(session: session)
                     }
                 }
@@ -90,14 +96,23 @@ struct TerminalTitle: View {
 
 /// The bar's 更多.
 struct TerminalMenu: View {
-    let session: TerminalSession
     @Environment(AppModel.self) private var model
+    let session: TerminalSession
 
     var body: some View {
         Menu("更多", systemImage: "ellipsis.circle") {
             if !model.isWide {
                 Button("tmux", systemImage: "rectangle.split.2x1") {
                     model.showsTmux = true
+                }
+            }
+            // The keyboard button over the keyboard hides it: SwiftTerm's
+            // function keys are here.
+            if !session.isClosed {
+                Section {
+                    Button("功能键", systemImage: "keyboard") {
+                        session.surface.toggleFunctionKeys()
+                    }
                 }
             }
             TerminalActions(session: session)
