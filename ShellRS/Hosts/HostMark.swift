@@ -7,6 +7,9 @@ import UIKit
 /// in color; gray is for offline.
 struct HostMark: View {
     let host: Host
+    /// The system when known better than by `host`: one kept from before it
+    /// was known.
+    var os: HostOs?
     var dimmed = false
     /// Its side: a list row's, or smaller on a tab.
     var size: CGFloat = 36
@@ -32,21 +35,25 @@ struct HostMark: View {
             .accessibilityHidden(true)
     }
 
+    private var system: HostOs? {
+        os ?? host.os
+    }
+
     private var background: Color {
-        Color(rgb: host.os?.brandColor ?? host.markColor)
+        Color(rgb: system?.brandColor ?? host.markColor)
     }
 
     private var foreground: Color {
-        guard !dimmed, host.os?.brandColor != nil else {
+        guard !dimmed, system?.brandColor != nil else {
             return .white
         }
-        return host.os?.brandForeground.map { Color(rgb: $0) } ?? .white
+        return system?.brandForeground.map { Color(rgb: $0) } ?? .white
     }
 
     /// The system's logo, by the key the desktop names its icons with; none
     /// for a system this build does not know.
     private var logo: UIImage? {
-        host.os.flatMap { UIImage(named: "OS/\($0.key)") }
+        system.flatMap { UIImage(named: "OS/\($0.key)") }
     }
 
     private var initial: String {

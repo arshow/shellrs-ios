@@ -35,24 +35,24 @@ struct WideRoot: View {
         }
         // The page beside the sidebar, never under it.
         .navigationSplitViewStyle(.balanced)
-        // The active terminal tool, beside the whole split
+        // The tools of the terminal shown, beside the whole split
         // view: inside the detail, their bar would merge into the terminal's.
         // Only with a terminal shown: the start page has none to show them of.
         .inspector(
             isPresented: Binding(
                 get: {
-                    model.sideTool != nil && model.terminalShown && !model.sideToolCoversTerminal
+                    model.sideToolBeside
                 },
                 set: {
-                    if !$0, model.isWide, model.terminalShown, !model.sideToolCoversTerminal {
+                    if !$0, model.sideToolBeside {
                         model.sideTool = nil
                     }
                 })
         ) {
             let width = model.sideTool?.width ?? AppLayout.filesMinimum
             Group {
-                if let tool = model.sideTool, let session = model.shownSession {
-                    SideToolPane(tool: tool, session: session)
+                if model.sideToolBeside, let tool = model.sideTool, let session = model.shownSession {
+                    SideToolPane(tool: tool, session: session, place: .beside)
                 }
             }
             .inspectorColumnWidth(min: width, ideal: width, max: width)

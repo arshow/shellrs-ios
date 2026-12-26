@@ -1,0 +1,64 @@
+# The App Store release date is added on main after review, independently of
+# TestFlight uploads. A manual run can also publish the matching GitHub release.
+name: changelog
+on:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md, CHANGELOG.zh.md]
+  workflow_dispatch:
+    inputs:
+      github_release:
+        description: Create a GitHub release for the latest dated version
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notes:
+    if: github.repository == 'since2006/shellrs-ios' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.notes.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check both changelogs
+        id: notes
+        run: |
+          version=$(python3 scripts/release-notes.py)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: inputs.github_release
+        with:
+          name: notes
+          path: notes.md
+      - name: Rebuild shellrs.com
+        env:
+          SITE_DEPLOY_HOOK: ${{ secrets.SITE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$SITE_DEPLOY_HOOK" ]; then
+            echo "::warning::SITE_DEPLOY_HOOK is not configured. The next site build will pick up the notes."
+            exit 0
+          fi
+          curl -fsS -X POST "$SITE_DEPLOY_HOOK"
+
+  publish:
+    needs: notes
+    if: inputs.github_release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: notes
+      - name: Publish the English section for the existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.notes.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "ShellRS for iOS $VERSION" --notes-file notes.md

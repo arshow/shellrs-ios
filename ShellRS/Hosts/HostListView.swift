@@ -135,7 +135,7 @@ struct HostList: View {
         HostActions(
             connect: { host in
                 do {
-                    try model.connect(host)
+                    try model.openTerminal(on: host)
                 } catch {
                     state.failure = Describe.store(error)
                 }

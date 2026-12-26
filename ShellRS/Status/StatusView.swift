@@ -180,7 +180,7 @@ struct StatusList: View {
 
     private func connect(_ host: Host) {
         do {
-            try model.connect(host)
+            try model.openTerminal(on: host)
         } catch {
             model.hostListState.failure = Describe.store(error)
         }
@@ -309,7 +309,7 @@ struct HostStatusCard: View {
             }
             CardButton(title: "打开终端", systemImage: "terminal") {
                 do {
-                    try model.connect(monitor.host)
+                    try model.openTerminal(on: monitor.host)
                 } catch {
                     model.hostListState.failure = Describe.store(error)
                 }
@@ -325,7 +325,7 @@ struct HostStatusCard: View {
             flipping($showsLoad, hints: (Text("轻点改为显示负载"), Text("轻点改为显示 CPU"))) {
                 RingTile(title: "CPU", percent: snapshot.cpu?.total, diameter: ring, swaps: true)
             } back: {
-                LoadTile(load: snapshot.load, cores: snapshot.coreCount, diameter: ring, swaps: true)
+                LoadTile(load: snapshot.load, cores: snapshot.cores, diameter: ring, swaps: true)
             }
             let memory = snapshot.memory
             if memory.swapTotal > 0 {
@@ -344,7 +344,7 @@ struct HostStatusCard: View {
             }
             if let disk = mainDisk {
                 let title = String(localized: "磁盘 \(disk.mount)")
-                if snapshot.diskIO != nil {
+                if snapshot.diskIo != nil {
                     flipping(
                         $showsDiskBusy, hints: (Text("轻点改为显示磁盘繁忙程度"), Text("轻点改为显示磁盘空间"))
                     ) {

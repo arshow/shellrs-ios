@@ -48,6 +48,8 @@ extension Describe {
             String(localized: "无法读取链接目标")
         case .ambiguousName:
             String(localized: "远端名称包含无法可靠表示的字符，已停止操作")
+        case .nameNotInCharset(let name):
+            String(localized: "主机的编码格式无法表示「\(name)」中的某些字符，无法使用这个名称")
         case .remotePathInvalid:
             String(localized: "远程路径不能为空或包含空字符")
         case .fileNameInvalid(let name):
@@ -82,6 +84,8 @@ extension Describe {
             String(localized: "远程路径 \(path) 不是目录")
         case .syncToRoot:
             String(localized: "不能同步到根目录 /")
+        case .sourceChangedKept:
+            String(localized: "传输已完成，但源文件在传输期间有变动，已保留源文件")
         case .reconnectIn(let seconds, let attempt):
             String(localized: "将在 \(Int(seconds)) 秒后重连（\(Int(attempt))/3）")
         }

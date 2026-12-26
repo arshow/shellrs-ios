@@ -44,6 +44,7 @@ struct ServerTests {
         session.answer(.answers(answers: [TestServer.password]))
 
         try await waitUntil("the shell starts") { session.state == .connected }
+        try await prompt(session)
         session.surface.onInput(Data("echo shellrs-$((6*7))\r".utf8))
         try await waitUntil("the command's output shows") {
             session.surface.text.contains("shellrs-42")
@@ -114,6 +115,7 @@ struct ServerTests {
         #expect(session.prompt?.id == passwordPrompt)
         session.answer(.answers(answers: [TestServer.password]))
         try await waitUntil("the shell connects") { session.state == .connected }
+        try await prompt(session)
 
         let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
         let window = UIWindow(windowScene: scene)
@@ -134,6 +136,7 @@ struct ServerTests {
             // The marker is assembled by the shell, so the echoed input cannot
             // accidentally satisfy the output assertion.
             let command = "printf '__duo_size_%s__' \(index); stty size\r"
+            try await prompt(session)
             session.surface.onInput(Data(command.utf8))
             try await waitUntil("the remote PTY has the viewport's rows and columns") {
                 session.surface.text.contains("__duo_size_\(index)__\(size.rows) \(size.columns)")
@@ -504,6 +507,231 @@ struct ServerTests {
         session.disconnect()
     }
 
+    /// 状态 reads the server with the core's reader, as Android's
+    /// `aHostIsReadForStatus`: the second reading has the CPU, the first
+    /// already the memory, interfaces, load, processes (the details shown),
+    /// the system and the disks; no systemd, so no services at all. Looking
+    /// at a host is not connecting to it.
+    @Test func aHostIsReadForStatus() async throws {
+        let server = try #require(TestServer.address)
+        let store = test.core.store()
+        let id = try await store.addHost(
+            draft: draft(address: server.address, port: server.port, user: TestServer.user),
+            password: .set(value: TestServer.password), proxyPassword: .keep)
+        let host = try #require(store.host(id: id))
+        let hosts = HostsModel(store: store)
+        let defaults = try #require(UserDefaults(suiteName: "ServerTests.\(UUID().uuidString)"))
+        let status = StatusModel(core: test.core, hosts: hosts, defaults: defaults)
+        status.setShown(true, for: host)
+        let monitor = status.monitor(for: host)
+        monitor.showDetails()
+        status.pageAppeared()
+        try await waitUntil("the server's key is asked about") { monitor.isAsking }
+        monitor.answer(.trustAndSave)
+        try await waitUntil("a second reading") { monitor.snapshot?.cpu != nil }
+        #expect(monitor.state == .live)
+        let snapshot = try #require(monitor.snapshot)
+        #expect(snapshot.memory.total > 0)
+        #expect(snapshot.mainInterface != nil)
+        #expect(snapshot.load != nil)
+        #expect(snapshot.cores > 0)
+        #expect((snapshot.uptime ?? 0) >= 1)
+        #expect(!(snapshot.processes ?? []).isEmpty)
+        #expect(monitor.system?.os.isEmpty == false)
+        // Read, and none there: a container's root is an overlay.
+        #expect(monitor.disks != nil, "the disks were read")
+        #expect(monitor.failedUnits == nil, "no systemd: no services at all")
+        #expect(monitor.history.count >= 2, "a point a reading")
+        hosts.reload()
+        #expect(hosts.recent.isEmpty)
+        monitor.hideDetails()
+        status.wentToBackground()
+        #expect(monitor.state == .idle)
+    }
+
+    /// The tools beside a terminal, on its connection: the commands of all
+    /// of them on this host, a BusyBox or a Debian with systemd, as
+    /// Android's test of the same name.
+    @Test func theToolsReadTheHostBesideTheShell() async throws {
+        let server = try #require(TestServer.address)
+        let store = test.core.store()
+        let id = try await store.addHost(
+            draft: draft(address: server.address, port: server.port, user: TestServer.user),
+            password: .set(value: TestServer.password), proxyPassword: .keep)
+        let session = TerminalSession(host: try #require(store.host(id: id)), core: test.core)
+        session.start()
+        #expect(try await trustEachKey(session) == [nil])
+        try await waitUntil("the shell starts") { session.state == .connected }
+        defer { session.disconnect() }
+        try await prompt(session)
+        func has(_ program: String) async throws -> Bool {
+            try await !session.exec("command -v \(program) || true").isEmpty
+        }
+
+        try await tmux(session, there: has("tmux"))
+        try await services(session, there: has("systemctl"))
+
+        _ = try await session.exec("sleep 987 >/dev/null 2>&1 & echo")
+        let processes = session.openProcesses()
+        let watching = Task { await processes.watch() }
+        try await waitUntil("processes with their CPU") {
+            processes.read?.processes.contains { $0.cpu != nil } == true
+        }
+        var sleep: ProcessDetails?
+        for process in processes.read?.processes ?? [] where ["sleep", "busybox"].contains(process.name) {
+            if case .success(let line) = await processes.commandLine(process.pid), line.contains("sleep 987") {
+                sleep = processes.details(process.pid)
+            }
+        }
+        let process = try #require(sleep).process
+        #expect(process.user == "root")
+        processes.end(process, force: false)
+        try await waitUntil("ended") { processes.read?.processes.contains { $0.pid == process.pid } == false }
+        #expect(processes.problem == nil)
+        watching.cancel()
+
+        let monitor = session.openMonitor()
+        let monitoring = Task { await monitor.watch() }
+        try await waitUntil("the load") { monitor.snapshot?.cpu != nil }
+        #expect(monitor.system != nil)
+        #expect(monitor.disks != nil)
+        #expect(try await (monitor.failedUnits != nil) == has("systemctl"))
+        monitoring.cancel()
+
+        let connections = session.openConnections()
+        connections.refresh()
+        try await waitUntil("sockets read") { !connections.reading }
+        #expect(connections.unread == nil)
+        let read = try #require(connections.read)
+        let ssh = try #require(read.sockets.first { $0.role == .listening && $0.local.hasSuffix(":22") })
+        // Without `ss` the kernel's own tables say who owns a socket, not
+        // what holds it.
+        let ss = try await has("ss")
+        #expect(read.owners == (ss ? .all : SocketOwners.none))
+        #expect(ssh.processes.contains { $0.name.contains("ssh") } == ss)
+        #expect(read.sockets.contains { $0.role == .inbound })
+
+        let history = session.openHistory(store: store)
+        try await waitUntil("history read") { history.state != .reading }
+        if case .failed(let why) = history.state { Issue.record("\(why)") }
+
+        let taken = [try await has("docker"), try await has("nvidia-smi")]
+        try await dockerAndGpu(session, free: taken == [false, false])
+    }
+
+    private func tmux(_ session: TerminalSession, there: Bool) async throws {
+        let tmux = session.openTmux()
+        tmux.refresh()
+        try await waitUntil("tmux read") { !tmux.reading }
+        guard there else {
+            #expect(tmux.unread == .missing)
+            return
+        }
+        #expect(tmux.unread == nil)
+        func current() -> String? {
+            tmux.read.flatMap { read in read.sessions.first { $0.id == read.current }?.name }
+        }
+        func named(_ name: String) throws -> TmuxSession {
+            try #require(tmux.read?.sessions.first { $0.name == name })
+        }
+        tmux.start("shellrs-a", expected: try #require(tmux.read)) {}
+        try await waitUntil("in a new session, typed") { current() == "shellrs-a" && !tmux.reading }
+        tmux.start("shellrs-b", expected: try #require(tmux.read)) {}
+        try await waitUntil("in another, its client told") { current() == "shellrs-b" && !tmux.reading }
+        tmux.rename(try named("shellrs-b"), to: "shellrs-c", expected: try #require(tmux.read))
+        try await waitUntil("renamed") { current() == "shellrs-c" && !tmux.reading }
+        tmux.attach(try named("shellrs-a"), expected: try #require(tmux.read)) {}
+        try await waitUntil("switched") { current() == "shellrs-a" && !tmux.reading }
+        tmux.detach()
+        try await waitUntil("out of tmux") { tmux.read?.client == nil && !tmux.reading }
+        for name in ["shellrs-a", "shellrs-c"] {
+            tmux.kill(try named(name), expected: try #require(tmux.read))
+            try await waitUntil("a session ended") { !tmux.reading && tmux.read?.sessions.contains { $0.name == name } == false }
+        }
+        #expect(tmux.problem == nil)
+    }
+
+    private func services(_ session: TerminalSession, there: Bool) async throws {
+        let services = session.openServices()
+        services.refresh()
+        try await waitUntil("services read") { !services.reading }
+        guard there else {
+            #expect(services.unread == .unsupported("Linux"))
+            return
+        }
+        #expect(services.unread == nil)
+        func cron() -> HostService? { services.read?.services.first { $0.name == "cron.service" } }
+        let first = try #require(cron())
+        #expect(first.kind == .running)
+        #expect(try await services.status(first).get().mainPid != nil)
+        #expect(try await !services.journal(first).get().isEmpty)
+        services.control(first, .stop)
+        try await waitUntil("stopped") { cron()?.kind == .stopped }
+        services.control(first, .start)
+        try await waitUntil("started") { cron()?.kind == .running }
+        #expect(services.problem == nil)
+    }
+
+    /// Docker and GPU/NPU with neither on the host, then with stand-ins for
+    /// `docker` and `nvidia-smi`, gone after.
+    private func dockerAndGpu(_ session: TerminalSession, free: Bool) async throws {
+        try #require(free, "a test host without docker and nvidia-smi")
+        let docker = session.openDocker()
+        docker.refresh()
+        try await waitUntil("no Docker") { !docker.reading }
+        #expect(docker.unread == .missing)
+        let gpu = session.openGpu()
+        let none = Task { await gpu.watch() }
+        try await waitUntil("no GPU") { gpu.unread == .missing }
+        none.cancel()
+
+        for (program, script) in [("docker", Self.docker), ("nvidia-smi", Self.nvidiaSmi)] {
+            _ = try await session.exec(
+                "cat > /usr/bin/\(program) <<'END'\n\(script)\nEND\nchmod +x /usr/bin/\(program); echo running > /tmp/shellrs-docker"
+            )
+        }
+        let outcome = await Result {
+            docker.refresh()
+            try await waitUntil("Docker read") { !docker.reading }
+            #expect(docker.unread == nil)
+            let web = try #require(docker.read?.standalone.first)
+            #expect(web.up)
+            #expect(await docker.logs(web.id) == .success("one\ntwo"))
+            // It takes twelve seconds, longer than a reading may.
+            docker.control(Containers(web), .stop)
+            try await waitUntil("stopped") { docker.notice != nil || docker.problem != nil }
+            #expect(docker.problem == nil)
+            try await waitUntil("read again") { !docker.reading && docker.container(web.id)?.up == false }
+
+            let watching = Task { await gpu.watch() }
+            try await waitUntil("a GPU") { gpu.read != nil }
+            #expect(gpu.read?.model == "NVIDIA H100")
+            #expect(gpu.unread == nil)
+            watching.cancel()
+        }
+        _ = try await session.exec("rm -f /usr/bin/docker /usr/bin/nvidia-smi /tmp/shellrs-docker")
+        try outcome.get()
+    }
+
+    /// A `docker` with one container, that takes twelve seconds to stop.
+    private static let docker = #"""
+        #!/bin/sh
+        case "$1 $2" in
+          "version "*) echo 26.0.0;;
+          "ps "*) printf '{"ID":"aaa111","Image":"nginx","Labels":"","Names":"web","State":"%s"}\n' "$(cat /tmp/shellrs-docker)";;
+          "logs "*) echo one; echo two;;
+          "stop "*) sleep 12; echo exited > /tmp/shellrs-docker; echo aaa111;;
+        esac
+        """#
+
+    /// An `nvidia-smi` with one GPU and nothing computing on it.
+    private static let nvidiaSmi = #"""
+        #!/bin/sh
+        case "$1" in
+          --query-gpu*) echo "0, GPU-aaa, NVIDIA H100, 00000000:1B:00.0, 550.54, P0, 97, 62668, 81559, 65, 512.3, 700.00, [N/A], 0";;
+        esac
+        """#
+
     /// Trusts each key the login asks about until it ends asking; whose
     /// each was: a jump host's name, or `nil` for the host itself.
     private func trustEachKey(_ session: TerminalSession) async throws -> [String?] {
@@ -524,6 +752,16 @@ struct ServerTests {
         }
     }
 
+    /// The shell's prompt: a shell just starting drops what was typed before
+    /// it (BusyBox's does), and the server's greeting comes first.
+    private func prompt(_ session: TerminalSession) async throws {
+        try await waitUntil("the prompt") {
+            let text = session.surface.text.trimmingCharacters(
+                in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: "\0")))
+            return text.hasSuffix("#") || text.hasSuffix("$")
+        }
+    }
+
     /// The shell starts, runs a command and shows what it printed.
     private func expectAShell(_ session: TerminalSession) async throws {
         try await waitUntil("the login ends") { session.state != .connecting }
@@ -531,11 +769,25 @@ struct ServerTests {
             Issue.record("not connected: \(session.state)")
             return
         }
+        try await prompt(session)
         session.surface.onInput(Data("echo shellrs-$((6*7))\r".utf8))
         try await waitUntil("the command's output shows") {
             session.surface.text.contains("shellrs-42")
         }
         session.disconnect()
+    }
+}
+
+extension Result where Failure == Error {
+    /// What `body` gives or throws, for what must be done after it either
+    /// way.
+    @MainActor
+    fileprivate init(_ body: @MainActor () async throws -> Success) async {
+        do {
+            self = .success(try await body())
+        } catch {
+            self = .failure(error)
+        }
     }
 }
 

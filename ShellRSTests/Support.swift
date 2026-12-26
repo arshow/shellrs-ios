@@ -127,3 +127,26 @@ func waitUntil(
         try await Task.sleep(for: .milliseconds(20))
     }
 }
+
+/// A host for the tools beside a terminal: what each command prints is
+/// `answer`'s to say, and the commands are kept.
+@MainActor
+final class FakeHost {
+    var answer: (String) throws -> String
+    private(set) var commands: [String] = []
+
+    init(_ answer: @escaping (String) throws -> String) {
+        self.answer = answer
+    }
+
+    func exec(_ command: String) async throws -> Data {
+        commands.append(command)
+        // A channel takes a turn, as a real one does.
+        await Task.yield()
+        return Data(try answer(command).utf8)
+    }
+
+    func forget() {
+        commands = []
+    }
+}

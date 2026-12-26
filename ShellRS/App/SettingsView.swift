@@ -6,6 +6,7 @@ enum SettingsRoute: Hashable {
     case credentials
     case sync
     case assistant
+    case sideTools
 }
 
 /// The settings: the ads, the credentials (a narrow window's: a wide one
@@ -70,6 +71,12 @@ struct SettingsView: View {
                                 .monospacedDigit()
                         }
                     }
+                    NavigationLink(value: SettingsRoute.sideTools) {
+                        LabeledContent("侧栏功能") {
+                            Text(verbatim: "\(model.sideToolsShown.count)/\(SideTool.allCases.count)")
+                                .monospacedDigit()
+                        }
+                    }
                 }
                 Section("关于") {
                     LabeledContent("版本", value: Self.version)
@@ -112,6 +119,8 @@ struct SettingsView: View {
                     SyncView(sync: model.sync)
                 case .assistant:
                     AssistantSettingsView(assistant: model.assistant)
+                case .sideTools:
+                    SideToolsSettingsView()
                 }
             }
         }

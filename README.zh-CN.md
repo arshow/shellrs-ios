@@ -73,6 +73,15 @@ ShellRS for iOS 是跨平台 SSH 客户端 [ShellRS](https://github.com/since200
 - 用你自己的模型服务：OpenAI、Anthropic，或兼容它们的服务（DeepSeek、你网络里的 Ollama 等）。模型服务会同步到你的其他设备，API Key 存在钥匙串里。
 - 默认关闭，在「设置 › AI 助手」里打开。
 
+**终端旁的工具**
+
+- 和电脑版右侧栏一样，都走终端自己的连接，不用再登录：iPhone 上在终端的「工具」菜单里，宽窗口里在终端右边、上面一排图标切换。
+- 命令片段：保存常用命令，点一下输入或执行，和电脑版一起同步。历史命令：主机上 bash、zsh、fish 的历史，可以搜索。
+- tmux：新建、连接、退出、重命名和结束会话。手机断线后会话继续运行，重连再接着用。
+- Docker：按 Compose 项目看容器，启动、停止、重启、删除，看详情和日志；还有卷、镜像和网络。
+- 系统服务（systemd）的状态、日志和启停，进程管理，网络连接和监听端口，系统监控，以及 NVIDIA GPU 和华为昇腾 NPU 的利用率、显存和计算进程（默认不显示）。
+- 在「设置 › 侧栏功能」里选显示哪些、按什么顺序。
+
 **云同步**
 
 - 和 macOS、Windows、Linux 上的 ShellRS 以及你的其他 iPhone、iPad 端到端加密同步，走你自己的 WebDAV（Nextcloud、群晖等）或 S3 存储桶（AWS S3、Cloudflare R2、MinIO、阿里云 OSS、腾讯云 COS 等）。
@@ -82,7 +91,7 @@ ShellRS for iOS 是跨平台 SSH 客户端 [ShellRS](https://github.com/since200
 **iPad 与 iPhone Duo**
 
 - 宽窗口里左边是侧栏菜单（状态、主机、终端、凭据、设置），右边显示选中的页面。较窄的窗口（iPhone、窄的分屏）用标签页。
-- 终端右侧可切换 SFTP 文件、tmux 会话和 AI 助手。
+- 终端和它的文件、AI 助手或其他工具左右并排。
 - iPhone Duo 的内屏用宽布局，终端避开折痕和摄像头。
 - 折叠、展开和调整窗口大小时，会话、当前页面和没填完的表单都会保留。
 - 主机、搜索、设置和终端都有[键盘快捷键](#键盘快捷键)。
@@ -120,7 +129,7 @@ ShellRS for iOS 是跨平台 SSH 客户端 [ShellRS](https://github.com/since200
 
 ## 下载
 
-ShellRS for iOS 即将上架 App Store，支持 iOS 17 及以上的 iPhone、iPad 和 iPhone Duo。在那之前，可以[从源码构建](#从源码构建)。
+在 [App Store](https://apps.apple.com/app/shellrs/id6828910523) 下载 ShellRS，支持 iOS 17 及以上的 iPhone 和 iPadOS 17 及以上的 iPad。查看 [iOS 版更新日志](CHANGELOG.zh.md)，也可以[从源码构建](#从源码构建)。
 
 macOS、Windows、Linux 版到 [shellrs.com/download](https://shellrs.com/download) 下载。
 
@@ -128,7 +137,7 @@ macOS、Windows、Linux 版到 [shellrs.com/download](https://shellrs.com/downlo
 
 1. 在「主机」页点 +，填写地址、端口、用户名和认证方式，密码会存进钥匙串。
 2. 点主机打开终端。第一次连接时会请你确认主机密钥。
-3. 在终端里点文件夹按钮，经 SFTP 浏览这台主机的文件；点星星按钮问 AI 助手。宽窗口点分栏图标管理 tmux 会话，窄窗口从「更多 › tmux」打开。
+3. 在终端里点文件夹按钮，经 SFTP 浏览这台主机的文件；点星星按钮问 AI 助手。
 4. 想在「状态」页查看服务器，编辑主机，打开「在状态页面中显示」。
 5. 电脑上已经在用 ShellRS？在电脑的「设置 › 云同步」里点「显示配置码…」，再在手机的「设置 › 云同步 › 加入已有的同步」里扫码，输入同步密码。
 
@@ -142,7 +151,7 @@ macOS、Windows、Linux 版到 [shellrs.com/download](https://shellrs.com/downlo
 | ⌘K | 搜索 |
 | ⌘, | 打开设置 |
 | ⌘B | 显示或隐藏侧栏（宽窗口） |
-| ⌘⌥B | 收起右侧栏或恢复这台主机上次使用的工具（宽窗口） |
+| ⌘⌥B | 显示或隐藏终端旁的工具（宽窗口） |
 | ⌘W | 关闭显示着的终端 |
 | ⌘} / ⌘{ | 下一个 / 上一个终端 |
 | ⌘1 … ⌘8 | 显示第 1 … 8 个终端；⌘9 是最后一个 |
@@ -186,7 +195,7 @@ xcodebuild -project ShellRS.xcodeproj -scheme ShellRS \
 
 - 端口转发
 - Telnet 连接
-- 电脑版右侧栏的其他工具：Docker、系统服务、网络连接、Kubernetes、历史命令和命令片段
+- 电脑版右侧栏的 Kubernetes 和项目
 - 终端里的 ZMODEM（`rz` / `sz`）
 - 在终端里执行 AI 助手的命令（它的命令另开通道执行）
 

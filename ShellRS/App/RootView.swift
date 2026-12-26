@@ -42,7 +42,7 @@ struct RootView: View {
                 if model.sideToolCoversTerminal, let tool = model.sideTool,
                     let session = model.shownSession
                 {
-                    SideToolPane(tool: tool, session: session)
+                    SideToolPane(tool: tool, session: session, place: .over)
                         .background(.background)
                         .zIndex(2)
                 }
@@ -54,6 +54,7 @@ struct RootView: View {
                 model.updateLayout(layout)
             }
         }
+        .modifier(OpenTerminalPrompt())
         .environment(\.wideWindow, model.isWide)
         .sheet(
             item: Binding(

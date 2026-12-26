@@ -1,6 +1,36 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    "未检测到此终端进入 tmux 会话，请查看终端输出。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not confirm that this terminal attached to a tmux session. Check the terminal output."
+          }
+        }
+      }
+    },
+    "请先让终端回到 shell 提示符，再试一次。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to the shell prompt and try again."
+          }
+        }
+      }
+    },
+    "tmux 会话已变化，请重新选择。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tmux session changed. Select it again."
+          }
+        }
+      }
+    },
     "%@ ms": {
       "localizations": {
         "en": {
@@ -769,6 +799,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can’t sync to the root folder /"
+          }
+        }
+      }
+    },
+    "传输已完成，但源文件在传输期间有变动，已保留源文件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer complete. The source file changed during transfer, so it wasn’t deleted"
           }
         }
       }
@@ -7269,6 +7309,16 @@
         }
       }
     },
+    "主机的编码格式无法表示「%@」中的某些字符，无法使用这个名称": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The host’s encoding can’t represent some characters in “%@”, so this name can’t be used"
+          }
+        }
+      }
+    },
     "远端续传偏移大于本地文件": {
       "localizations": {
         "en": {
@@ -8911,6 +8961,16 @@
         }
       }
     },
+    "终端当前是 %@，登录用户无权查看它的 tmux 会话。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal is now %@, whose tmux sessions the login user isn’t allowed to see."
+          }
+        }
+      }
+    },
     "终端没有连接": {
       "localizations": {
         "en": {
@@ -9605,82 +9665,1498 @@
         }
       }
     },
-    "tmux": {
+    "工具": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "tmux"
+            "value": "Tools"
           }
         }
       }
     },
-    "tmux 会话已变化，请重新选择。": {
+    "侧栏": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The tmux session changed. Select it again."
+            "value": "Sidebar"
           }
         }
       }
     },
-    "tmux 没有返回结果": {
+    "侧栏功能": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "tmux did not return a result."
+            "value": "Sidebar tools"
           }
         }
       }
     },
-    "tmux 返回状态码 %lld": {
+    "主机没有回答": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "tmux exited with status %lld"
+            "value": "The host didn’t answer"
           }
         }
       }
     },
-    "“%@”中的所有程序都会退出。": {
+    "需要 root 权限：以 root 登录，或给这个用户配置免密码的 sudo": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All programs in “%@” will stop."
+            "value": "Needs root: log in as root, or give this user passwordless sudo"
           }
         }
       }
     },
-    "主机不支持 tmux 面板": {
+    "需要 root 权限：这台主机没有 sudo，请以 root 登录": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This host does not support the tmux pane."
+            "value": "Needs root: this host has no sudo, so log in as root"
           }
         }
       }
     },
-    "主机未安装 tmux": {
+    "没有权限：只能结束自己的进程，root 才能结束所有进程": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "tmux is not installed on this host."
+            "value": "Permission denied: only root can end another user’s process"
           }
         }
       }
     },
-    "会话操作": {
+    "进程已经退出": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Session Actions"
+            "value": "The process has already exited"
+          }
+        }
+      }
+    },
+    "tmux 返回 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tmux exited with status %@"
+          }
+        }
+      }
+    },
+    "systemctl 返回 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "systemctl exited with status %@"
+          }
+        }
+      }
+    },
+    "kill 返回 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kill exited with status %@"
+          }
+        }
+      }
+    },
+    "运行中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "休眠": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleeping"
+          }
+        }
+      }
+    },
+    "等待 I/O": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for I/O"
+          }
+        }
+      }
+    },
+    "process.state.stopped": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停"
+          }
+        }
+      }
+    },
+    "process.state.zombie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zombie"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僵尸进程"
+          }
+        }
+      }
+    },
+    "空闲": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idle"
+          }
+        }
+      }
+    },
+    "其他": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "service.state.active": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行中"
+          }
+        }
+      }
+    },
+    "正在重载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reloading"
+          }
+        }
+      }
+    },
+    "service.state.inactive": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停止"
+          }
+        }
+      }
+    },
+    "service.state.activating": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activating"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在启动"
+          }
+        }
+      }
+    },
+    "service.state.deactivating": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deactivating"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在停止"
+          }
+        }
+      }
+    },
+    "启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "重启": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart"
+          }
+        }
+      }
+    },
+    "启用开机启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable at boot"
+          }
+        }
+      }
+    },
+    "禁用开机启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disable at boot"
+          }
+        }
+      }
+    },
+    "已退出": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exited"
+          }
+        }
+      }
+    },
+    "未运行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dead"
+          }
+        }
+      }
+    },
+    "监听中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening"
+          }
+        }
+      }
+    },
+    "等待自动重启": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting to restart"
+          }
+        }
+      }
+    },
+    "条件不满足": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condition not met"
+          }
+        }
+      }
+    },
+    "正在启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting"
+          }
+        }
+      }
+    },
+    "正在停止": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping"
+          }
+        }
+      }
+    },
+    "service.file.enabled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enabled"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用"
+          }
+        }
+      }
+    },
+    "已启用（本次运行）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enabled until reboot"
+          }
+        }
+      }
+    },
+    "已禁用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disabled"
+          }
+        }
+      }
+    },
+    "静态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Static"
+          }
+        }
+      }
+    },
+    "已屏蔽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked"
+          }
+        }
+      }
+    },
+    "自动生成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generated"
+          }
+        }
+      }
+    },
+    "间接启用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirect"
+          }
+        }
+      }
+    },
+    "已链接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linked"
+          }
+        }
+      }
+    },
+    "临时": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transient"
+          }
+        }
+      }
+    },
+    "别名": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias"
+          }
+        }
+      }
+    },
+    "出错": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bad"
+          }
+        }
+      }
+    },
+    "已加载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loaded"
+          }
+        }
+      }
+    },
+    "未找到": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not found"
+          }
+        }
+      }
+    },
+    "配置有误": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bad setting"
+          }
+        }
+      }
+    },
+    "运行正常": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "降级运行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Degraded"
+          }
+        }
+      }
+    },
+    "正在初始化": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initializing"
+          }
+        }
+      }
+    },
+    "维护模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenance"
+          }
+        }
+      }
+    },
+    "正在关机": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shutting down"
+          }
+        }
+      }
+    },
+    "离线": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline"
+          }
+        }
+      }
+    },
+    "没有权限：以 root 登录、把这个用户加入 docker 组，或给它配置免密码的 sudo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission denied: log in as root, add this user to the docker group, or give it passwordless sudo"
+          }
+        }
+      }
+    },
+    "Docker 没有运行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker isn’t running"
+          }
+        }
+      }
+    },
+    "docker 返回 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "docker exited with status %@"
+          }
+        }
+      }
+    },
+    "已暂停": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "正在重启": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restarting"
+          }
+        }
+      }
+    },
+    "已创建": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created"
+          }
+        }
+      }
+    },
+    "docker.state.exited": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exited"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停止"
+          }
+        }
+      }
+    },
+    "异常": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dead"
+          }
+        }
+      }
+    },
+    "正在删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing"
+          }
+        }
+      }
+    },
+    "docker.container": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "容器"
+          }
+        }
+      }
+    },
+    "docker.image": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "镜像"
+          }
+        }
+      }
+    },
+    "docker.volume": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卷"
+          }
+        }
+      }
+    },
+    "未命名镜像": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untagged image"
+          }
+        }
+      }
+    },
+    "未使用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unused"
+          }
+        }
+      }
+    },
+    "使用中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In use"
+          }
+        }
+      }
+    },
+    "%lld 个容器": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld container"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld containers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "内置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Built-in"
+          }
+        }
+      }
+    },
+    "有容器在用，不能删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A container uses it, so it can’t be deleted"
+          }
+        }
+      }
+    },
+    "有容器连着，不能删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Containers are attached, so it can’t be deleted"
+          }
+        }
+      }
+    },
+    "Docker 自带的网络，不能删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker’s own network can’t be deleted"
+          }
+        }
+      }
+    },
+    "基础信息": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        }
+      }
+    },
+    "端口映射": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ports"
+          }
+        }
+      }
+    },
+    "挂载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mounts"
+          }
+        }
+      }
+    },
+    "运行配置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration"
+          }
+        }
+      }
+    },
+    "环境变量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Environment"
+          }
+        }
+      }
+    },
+    "使用它的容器": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used by"
+          }
+        }
+      }
+    },
+    "子网": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subnets"
+          }
+        }
+      }
+    },
+    "容器": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Containers"
+          }
+        }
+      }
+    },
+    "选项": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
+          }
+        }
+      }
+    },
+    "标签": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "创建时间": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created"
+          }
+        }
+      }
+    },
+    "入口": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrypoint"
+          }
+        }
+      }
+    },
+    "驱动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Driver"
+          }
+        }
+      }
+    },
+    "挂载点": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mountpoint"
+          }
+        }
+      }
+    },
+    "范围": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scope"
+          }
+        }
+      }
+    },
+    "docker.field.tags": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签"
+          }
+        }
+      }
+    },
+    "摘要": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digests"
+          }
+        }
+      }
+    },
+    "平台": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform"
+          }
+        }
+      }
+    },
+    "层数": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layers"
+          }
+        }
+      }
+    },
+    "作者": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Author"
+          }
+        }
+      }
+    },
+    "工作目录": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working directory"
+          }
+        }
+      }
+    },
+    "docker.field.user": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户"
+          }
+        }
+      }
+    },
+    "暴露端口": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exposed ports"
+          }
+        }
+      }
+    },
+    "内部网络": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internal"
+          }
+        }
+      }
+    },
+    "是": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
+          }
+        }
+      }
+    },
+    "否": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
+    "%@（只读）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (read-only)"
+          }
+        }
+      }
+    },
+    "网关 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gateway %@"
+          }
+        }
+      }
+    },
+    "监听": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening"
+          }
+        }
+      }
+    },
+    "socket.established": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Established"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接"
+          }
+        }
+      }
+    },
+    "监听端口": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening port"
+          }
+        }
+      }
+    },
+    "入站连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inbound"
+          }
+        }
+      }
+    },
+    "出站连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outbound"
+          }
+        }
+      }
+    },
+    "%@ (PID %@ 等 %lld 个)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (PID %2$@ and others, %3$lld in all)"
+          }
+        }
+      }
+    },
+    "正常": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "%lld 个 ECC 不可纠正错误": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld uncorrectable ECC error"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld uncorrectable ECC errors"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ 出错退出（状态 %lld）。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ exited with status %2$lld."
+          }
+        }
+      }
+    },
+    "%@ 在 %lld 秒内没有回答，已被停止。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ didn’t answer within %2$lld s and was stopped."
+          }
+        }
+      }
+    },
+    "共 %lld 个设备": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld device"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld devices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "终端没有连接。连接后这里显示主机的 GPU 和 NPU。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Once it is, the host’s GPUs and NPUs show here."
+          }
+        }
+      }
+    },
+    "这台主机上没有 nvidia-smi 或 npu-smi。目前支持 NVIDIA GPU 和华为昇腾 NPU。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host has neither nvidia-smi nor npu-smi. NVIDIA GPUs and Huawei Ascend NPUs are supported."
+          }
+        }
+      }
+    },
+    "没有找到设备": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No devices found"
+          }
+        }
+      }
+    },
+    "驱动 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Driver %@"
+          }
+        }
+      }
+    },
+    "已运行 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up %@"
+          }
+        }
+      }
+    },
+    "已停止自动读取，点刷新按钮重试。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading stopped. Tap Refresh to try again."
+          }
+        }
+      }
+    },
+    "平均利用率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average utilization"
+          }
+        }
+      }
+    },
+    "显存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory"
+          }
+        }
+      }
+    },
+    "最高温度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highest temperature"
+          }
+        }
+      }
+    },
+    "总功耗": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total power"
+          }
+        }
+      }
+    },
+    "设备": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devices"
+          }
+        }
+      }
+    },
+    "全部收起": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapse all"
+          }
+        }
+      }
+    },
+    "全部展开": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expand all"
+          }
+        }
+      }
+    },
+    "没有计算进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No compute processes"
+          }
+        }
+      }
+    },
+    "计算进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compute processes"
+          }
+        }
+      }
+    },
+    "利用率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage"
+          }
+        }
+      }
+    },
+    "型号": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "总线 ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bus ID"
+          }
+        }
+      }
+    },
+    "性能状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Performance state"
+          }
+        }
+      }
+    },
+    "功耗": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Power"
+          }
+        }
+      }
+    },
+    "风扇": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fan"
+          }
+        }
+      }
+    },
+    "健康状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
+          }
+        }
+      }
+    },
+    "完整命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command line"
+          }
+        }
+      }
+    },
+    "gpu.device": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备"
           }
         }
       }
@@ -9695,32 +11171,1402 @@
         }
       }
     },
-    "名称最多 64 个字符，只能使用字母、数字、连字符和下划线，且不能以连字符开头": {
+    "搜索": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use up to 64 letters, digits, hyphens, or underscores. The name cannot start with a hyphen."
+            "value": "Search"
           }
         }
       }
     },
-    "名称留空时由 tmux 自动编号": {
+    "清除": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leave the name blank to let tmux assign a number."
+            "value": "Clear"
           }
         }
       }
     },
-    "已有同名会话": {
+    "无法读取 Docker：%@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A session with this name already exists."
+            "value": "Couldn’t read Docker: %@"
+          }
+        }
+      }
+    },
+    "容器“%@”已启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container “%@” started"
+          }
+        }
+      }
+    },
+    "项目“%@”已启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project “%@” started"
+          }
+        }
+      }
+    },
+    "容器“%@”已停止": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container “%@” stopped"
+          }
+        }
+      }
+    },
+    "项目“%@”已停止": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project “%@” stopped"
+          }
+        }
+      }
+    },
+    "容器“%@”已重启": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container “%@” restarted"
+          }
+        }
+      }
+    },
+    "项目“%@”已重启": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project “%@” restarted"
+          }
+        }
+      }
+    },
+    "无法启动容器“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start container “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法启动项目“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start project “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法停止容器“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t stop container “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法停止项目“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t stop project “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法重启容器“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t restart container “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法重启项目“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t restart project “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "容器“%@”已删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container “%@” deleted"
+          }
+        }
+      }
+    },
+    "镜像“%@”已删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image “%@” deleted"
+          }
+        }
+      }
+    },
+    "卷“%@”已删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume “%@” deleted"
+          }
+        }
+      }
+    },
+    "网络“%@”已删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network “%@” deleted"
+          }
+        }
+      }
+    },
+    "无法删除容器“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t delete container “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法删除镜像“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t delete image “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法删除卷“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t delete volume “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法删除网络“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t delete network “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "还没有等到“%@”的结果，操作可能仍在进行，请稍后刷新查看。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No result for “%@” yet. It may still be under way, so refresh in a while to check."
+          }
+        }
+      }
+    },
+    "读不到这个容器：它可能已经被删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read this container. It may have been deleted."
+          }
+        }
+      }
+    },
+    "读不到这个镜像：它可能已经被删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read this image. It may have been deleted."
+          }
+        }
+      }
+    },
+    "读不到这个卷：它可能已经被删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read this volume. It may have been deleted."
+          }
+        }
+      }
+    },
+    "读不到这个网络：它可能已经被删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read this network. It may have been deleted."
+          }
+        }
+      }
+    },
+    "没有输出": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No output"
+          }
+        }
+      }
+    },
+    "停止容器“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop container “%@”?"
+          }
+        }
+      }
+    },
+    "停止后它提供的服务就不可用了，直到再次启动。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it serves is unavailable until it’s started again."
+          }
+        }
+      }
+    },
+    "停止项目“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop project “%@”?"
+          }
+        }
+      }
+    },
+    "docker.project.stop.message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What its containers serve is unavailable until they’re started again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止后它提供的服务就不可用了，直到再次启动。"
+          }
+        }
+      }
+    },
+    "重启容器“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart container “%@”?"
+          }
+        }
+      }
+    },
+    "会先停止再启动，中间短暂不可用。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It stops and starts again, so it’s briefly unavailable."
+          }
+        }
+      }
+    },
+    "重启项目“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart project “%@”?"
+          }
+        }
+      }
+    },
+    "docker.project.restart.message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its containers stop and start again, so they’re briefly unavailable."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会先停止再启动，中间短暂不可用。"
+          }
+        }
+      }
+    },
+    "删除容器“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete container “%@”?"
+          }
+        }
+      }
+    },
+    "容器和它里面没有存进卷的数据会一起删除，不能恢复。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The container is deleted with any data not kept in a volume. This can’t be undone."
+          }
+        }
+      }
+    },
+    "删除镜像“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete image “%@”?"
+          }
+        }
+      }
+    },
+    "删除后再要用它，需要重新拉取或构建。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To use it again, you’ll need to pull or build it again."
+          }
+        }
+      }
+    },
+    "删除卷“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete volume “%@”?"
+          }
+        }
+      }
+    },
+    "卷里的数据会一起删除，不能恢复。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The data in it is deleted too. This can’t be undone."
+          }
+        }
+      }
+    },
+    "删除网络“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete network “%@”?"
+          }
+        }
+      }
+    },
+    "删除后再要用它，需要重新创建。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To use it again, you’ll need to create it again."
+          }
+        }
+      }
+    },
+    "终端没有连接。连接后这里显示主机的进程。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Once it is, the host’s processes show here."
+          }
+        }
+      }
+    },
+    "暂不支持管理 %@ 的进程，目前只支持 Linux 主机。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processes on %@ can’t be managed yet. Only Linux hosts are supported."
+          }
+        }
+      }
+    },
+    "暂不支持管理这台主机的进程，目前只支持 Linux 主机。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host’s processes can’t be managed yet. Only Linux hosts are supported."
+          }
+        }
+      }
+    },
+    "搜索进程名称、PID 或用户": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search names, PIDs and users"
+          }
+        }
+      }
+    },
+    "进程太多，只列出了前 %lld 个。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are too many processes, so only the first %lld are listed."
+          }
+        }
+      }
+    },
+    "共 %lld 个进程 · 每 %lld 秒刷新": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld process · refreshed every %2$lld s"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld processes · refreshed every %2$lld s"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "没有进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No processes"
+          }
+        }
+      }
+    },
+    "没有符合条件的进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching processes"
+          }
+        }
+      }
+    },
+    "无": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "父进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parent"
+          }
+        }
+      }
+    },
+    "process.field.state": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "State"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态"
+          }
+        }
+      }
+    },
+    "启动时间": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started"
+          }
+        }
+      }
+    },
+    "process.field.running": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elapsed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行时长"
+          }
+        }
+      }
+    },
+    "CPU 使用率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU usage"
+          }
+        }
+      }
+    },
+    "累计 CPU 时间": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU time"
+          }
+        }
+      }
+    },
+    "常驻内存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory (RSS)"
+          }
+        }
+      }
+    },
+    "虚拟内存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virtual memory"
+          }
+        }
+      }
+    },
+    "线程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Threads"
+          }
+        }
+      }
+    },
+    "process.field.terminal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TTY"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端"
+          }
+        }
+      }
+    },
+    "优先级": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "直接子进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Children"
+          }
+        }
+      }
+    },
+    "全部后代进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descendants"
+          }
+        }
+      }
+    },
+    "进程信息": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        }
+      }
+    },
+    "复制命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy command"
+          }
+        }
+      }
+    },
+    "已复制": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        }
+      }
+    },
+    "选择读取哪个历史文件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose which history file to read"
+          }
+        }
+      }
+    },
+    "搜索命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search commands"
+          }
+        }
+      }
+    },
+    "终端没有连接。连接后这里显示主机上的历史命令。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Once it is, the host’s command history shows here."
+          }
+        }
+      }
+    },
+    "这台主机上还没有历史命令：没有找到 bash、zsh 或 fish 的历史文件。bash 和 zsh 一般在退出时才写入。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host has no command history yet. There’s no bash, zsh or fish history file, and bash and zsh usually write theirs when they exit."
+          }
+        }
+      }
+    },
+    "暂不支持读取这台主机的历史命令，只支持 bash、zsh 和 fish。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host’s history can’t be read yet. Only bash, zsh and fish are supported."
+          }
+        }
+      }
+    },
+    "读取失败：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t load: %@"
+          }
+        }
+      }
+    },
+    "没有历史命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No history"
+          }
+        }
+      }
+    },
+    "这个终端里执行的命令，bash 退出后才会出现在这里。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commands run in this terminal show up here once bash exits."
+          }
+        }
+      }
+    },
+    "这个终端里执行的命令，zsh 退出后才会出现在这里；开了 SHARE_HISTORY 或 INC_APPEND_HISTORY 时（oh-my-zsh 默认开），刷新就能看到。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commands run in this terminal show up here once zsh exits, or on refresh with SHARE_HISTORY or INC_APPEND_HISTORY set, as oh-my-zsh does."
+          }
+        }
+      }
+    },
+    "没有符合条件的命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching commands"
+          }
+        }
+      }
+    },
+    "输入到终端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insert into terminal"
+          }
+        }
+      }
+    },
+    "历史文件太长，只读了最后 %lld KB。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The history file is long, so only its last %lld KB were read."
+          }
+        }
+      }
+    },
+    "命令片段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snippets"
+          }
+        }
+      }
+    },
+    "历史命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "系统服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services"
+          }
+        }
+      }
+    },
+    "进程管理": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processes"
+          }
+        }
+      }
+    },
+    "网络连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections"
+          }
+        }
+      }
+    },
+    "系统监控": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monitor"
+          }
+        }
+      }
+    },
+    "保存常用命令，点一下输入或执行。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commands you keep, typed or run with a tap."
+          }
+        }
+      }
+    },
+    "主机上 bash、zsh 或 fish 的历史命令。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The host’s bash, zsh or fish history."
+          }
+        }
+      }
+    },
+    "终端连接上的远程文件。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The host’s files over the terminal’s connection."
+          }
+        }
+      }
+    },
+    "和模型对话，模型可以读取终端、在这台主机上执行命令。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk with a model that can read the terminal and run commands on this host."
+          }
+        }
+      }
+    },
+    "主机上的 tmux 会话：新建、连接、退出、重命名和结束。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The host’s tmux sessions, to start, attach, detach, rename and end."
+          }
+        }
+      }
+    },
+    "容器、卷、镜像和网络。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Containers, volumes, images and networks."
+          }
+        }
+      }
+    },
+    "systemd 服务的状态和启停。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "systemd services, and starting and stopping them."
+          }
+        }
+      }
+    },
+    "进程的内存和 CPU，可以结束进程。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processes with their memory and CPU, and ending them."
+          }
+        }
+      }
+    },
+    "TCP、UDP 连接和监听端口。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TCP and UDP connections and listening ports."
+          }
+        }
+      }
+    },
+    "CPU、内存、网络和磁盘。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU, memory, network and disks."
+          }
+        }
+      }
+    },
+    "AI 主机的 GPU 和 NPU：利用率、显存、温度和计算进程。支持 NVIDIA 和华为昇腾。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An AI host’s GPUs and NPUs, with their utilization, memory, temperature and compute processes. NVIDIA and Huawei Ascend."
+          }
+        }
+      }
+    },
+    "新建命令片段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New snippet"
+          }
+        }
+      }
+    },
+    "编辑命令片段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit snippet"
+          }
+        }
+      }
+    },
+    "例如 查看容器": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. List containers"
+          }
+        }
+      }
+    },
+    "例如 docker ps -a": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. docker ps -a"
+          }
+        }
+      }
+    },
+    "可以有多行。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It can span several lines."
+          }
+        }
+      }
+    },
+    "分类": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category"
+          }
+        }
+      }
+    },
+    "（无分类）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(No category)"
+          }
+        }
+      }
+    },
+    "点击时自动执行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run on tap"
+          }
+        }
+      }
+    },
+    "启用后将自动执行命令，否则只将内容填入终端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tap runs the command; otherwise it’s only typed into the terminal"
+          }
+        }
+      }
+    },
+    "新建分类": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New category"
+          }
+        }
+      }
+    },
+    "重命名分类": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename category"
+          }
+        }
+      }
+    },
+    "例如 Docker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Docker"
+          }
+        }
+      }
+    },
+    "上级分类": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parent category"
+          }
+        }
+      }
+    },
+    "新建片段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New snippet"
+          }
+        }
+      }
+    },
+    "搜索名称或命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search names and commands"
+          }
+        }
+      }
+    },
+    "还没有命令片段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No snippets yet"
+          }
+        }
+      }
+    },
+    "把常用的命令存成片段，点一下就输入到当前终端。电脑版的片段开了云同步也会出现在这里。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the commands you use often as snippets, then type one into the terminal with a tap. With sync on, your computer’s snippets show up here too."
+          }
+        }
+      }
+    },
+    "没有符合条件的片段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching snippets"
+          }
+        }
+      }
+    },
+    "已折叠": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "已展开": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "新建子分类": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New subcategory"
+          }
+        }
+      }
+    },
+    "删除分类": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete category"
+          }
+        }
+      }
+    },
+    "分类里的子分类和 %lld 个片段会一起删除，同步的其他设备上也会删除。": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Its subcategories and %lld snippet go with it, on your other synced devices too."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Its subcategories and %lld snippets go with it, on your other synced devices too."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "同步的其他设备上也会删除。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s deleted on your other synced devices too."
+          }
+        }
+      }
+    },
+    "snippet.runs_on_tap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs on tap"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击时自动执行"
+          }
+        }
+      }
+    },
+    "删除后，同步的其他设备上也会删除。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s deleted on your other synced devices too."
+          }
+        }
+      }
+    },
+    "无法列出 tmux 会话：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t list the tmux sessions: %@"
+          }
+        }
+      }
+    },
+    "无法连接 tmux 会话“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t attach to tmux session “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法新建 tmux 会话：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start a tmux session: %@"
+          }
+        }
+      }
+    },
+    "无法退出 tmux 会话：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t detach from the tmux session: %@"
+          }
+        }
+      }
+    },
+    "无法重命名 tmux 会话“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t rename tmux session “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "无法结束 tmux 会话“%@”：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t end tmux session “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "tmux 会话“%@”已结束": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tmux session “%@” ended"
+          }
+        }
+      }
+    },
+    "请输入会话名称": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a session name"
+          }
+        }
+      }
+    },
+    "名称只能用字母、数字、- 和 _，且不能以 - 开头": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A name can have only letters, digits, - and _, and can’t start with -"
           }
         }
       }
@@ -9730,67 +12576,645 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A session named “%@” already exists."
+            "value": "There’s already a session named “%@”"
           }
         }
       }
     },
-    "当前会话": {
+    "没有命令行：进程已经退出，或是僵尸进程": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current Session"
+            "value": "No command line. The process has exited, or it’s a zombie."
           }
         }
       }
     },
-    "新建会话": {
+    "这是一条多行命令，在这个终端里只能直接执行": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New Session"
+            "value": "This is a multi-line command, which this terminal can only run directly"
           }
         }
       }
     },
-    "无法读取 tmux 会话": {
+    "无法结束 %@（PID %@）：%@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could Not Read tmux Sessions"
+            "value": "Couldn’t end %1$@ (PID %2$@): %3$@"
           }
         }
       }
     },
-    "未检测到此终端进入 tmux 会话，请查看终端输出。": {
+    "已强制结束 %@（PID %@）": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not confirm that this terminal attached to a tmux session. Check the terminal output."
+            "value": "Killed %1$@ (PID %2$@)"
           }
         }
       }
     },
-    "此终端未连接到 tmux 会话。": {
+    "已向 %@（PID %@）发送结束信号": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This terminal is not attached to a tmux session."
+            "value": "Sent SIGTERM to %1$@ (PID %2$@)"
           }
         }
       }
     },
-    "正在连接终端…": {
+    "强制结束进程“%@”？": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connecting Terminal…"
+            "value": "Kill process “%@”?"
+          }
+        }
+      }
+    },
+    "结束进程“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End process “%@”?"
+          }
+        }
+      }
+    },
+    "PID %@，用户 %@。进程会立即被终止（SIGKILL），来不及保存数据；只在「结束进程」不起作用时使用。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PID %1$@, user %2$@. The process is stopped at once (SIGKILL), with no chance to save its data. Use this only when “End process” doesn’t work."
+          }
+        }
+      }
+    },
+    "PID %@，用户 %@。进程会收到结束信号（SIGTERM），可以先做完收尾再退出。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PID %1$@, user %2$@. The process gets SIGTERM, so it can clean up before it exits."
+          }
+        }
+      }
+    },
+    "强制结束": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kill"
+          }
+        }
+      }
+    },
+    "结束进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End process"
+          }
+        }
+      }
+    },
+    "终端没有连接。连接后这里显示主机的 CPU、内存、网络和磁盘。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Once it is, the host’s CPU, memory, network and disks show here."
+          }
+        }
+      }
+    },
+    "请输入片段名称": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a snippet name"
+          }
+        }
+      }
+    },
+    "请输入命令": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a command"
+          }
+        }
+      }
+    },
+    "请输入分类名称": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a category name"
+          }
+        }
+      }
+    },
+    "同一层级下已有同名分类": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A category with this name is already at this level"
+          }
+        }
+      }
+    },
+    "分类已被删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The category was deleted"
+          }
+        }
+      }
+    },
+    "无法把分类移动到它自己的下级": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A category can’t move into one of its own subcategories"
+          }
+        }
+      }
+    },
+    "不是可以读取的历史文件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That isn’t a history file that can be read"
+          }
+        }
+      }
+    },
+    "新建命令片段未能保存到本地数据库：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the new snippet to the local database: %@"
+          }
+        }
+      }
+    },
+    "命令片段的修改未能保存到本地数据库：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the changes to the snippet to the local database: %@"
+          }
+        }
+      }
+    },
+    "删除命令片段未能保存到本地数据库：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the snippet’s deletion to the local database: %@"
+          }
+        }
+      }
+    },
+    "新建分类未能保存到本地数据库：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the new category to the local database: %@"
+          }
+        }
+      }
+    },
+    "分类的修改未能保存到本地数据库：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the changes to the category to the local database: %@"
+          }
+        }
+      }
+    },
+    "删除分类未能保存到本地数据库：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the category’s deletion to the local database: %@"
+          }
+        }
+      }
+    },
+    "执行 1 次": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ran once"
+          }
+        }
+      }
+    },
+    "执行 %lld 次": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ran %lld time"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ran %lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "刚刚": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just now"
+          }
+        }
+      }
+    },
+    "%lld 分钟前": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minute ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minutes ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld 小时前": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hour ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hours ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld 天前": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day ago"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "共 %lld 条": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld socket"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sockets"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld 个监听端口": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld listening port"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld listening ports"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld 条已连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld established"
+          }
+        }
+      }
+    },
+    "显示或隐藏侧栏功能，按住拖动可调整顺序。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show or hide the sidebar tools. Hold and drag one to reorder."
+          }
+        }
+      }
+    },
+    "恢复默认": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore defaults"
+          }
+        }
+      }
+    },
+    "终端没有连接。连接后这里显示主机上的容器。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Once it is, the host’s containers show here."
+          }
+        }
+      }
+    },
+    "这台主机没有安装 Docker。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker isn’t installed on this host."
+          }
+        }
+      }
+    },
+    "暂不支持这台主机上的 Docker。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker on this host isn’t supported yet."
+          }
+        }
+      }
+    },
+    "卷": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumes"
+          }
+        }
+      }
+    },
+    "镜像": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
+          }
+        }
+      }
+    },
+    "docker.networks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Networks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络"
+          }
+        }
+      }
+    },
+    "没有容器": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No containers"
+          }
+        }
+      }
+    },
+    "没有卷": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No volumes"
+          }
+        }
+      }
+    },
+    "没有镜像": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No images"
+          }
+        }
+      }
+    },
+    "没有网络": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No networks"
+          }
+        }
+      }
+    },
+    "独立容器": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standalone containers"
+          }
+        }
+      }
+    },
+    "%lld/%lld 运行中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld running"
+          }
+        }
+      }
+    },
+    "复制日志": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy logs"
+          }
+        }
+      }
+    },
+    "详情": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        }
+      }
+    },
+    "日志": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logs"
+          }
+        }
+      }
+    },
+    "退出当前会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detach"
+          }
+        }
+      }
+    },
+    "新建 tmux 会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New tmux session"
+          }
+        }
+      }
+    },
+    "终端没有连接。连接后这里显示主机上的 tmux 会话。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Once it is, the host’s tmux sessions show here."
+          }
+        }
+      }
+    },
+    "远端未安装 tmux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tmux isn’t installed on the host"
+          }
+        }
+      }
+    },
+    "暂不支持这台主机上的 tmux。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tmux on this host isn’t supported yet."
           }
         }
       }
@@ -9800,67 +13224,53 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No tmux Sessions"
+            "value": "No tmux sessions"
           }
         }
       }
     },
-    "结束 tmux 会话？": {
+    "会话里的程序在手机断线后继续运行，重新连接后可以接着用。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "End tmux Session?"
+            "value": "Programs in a session keep running when your phone loses its connection, so you can pick up where you left off."
           }
         }
       }
     },
-    "结束会话": {
+    "当前": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "End Session"
+            "value": "Current"
           }
         }
       }
     },
-    "请先让终端回到 shell 提示符，再试一次。": {
+    "已连接 %lld": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Return to the shell prompt and try again."
+            "value": "%lld attached"
           }
         }
       }
     },
-    "退出当前": {
+    "tmux.detached": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Detach Current Session"
+            "value": "Detached"
           }
-        }
-      }
-    },
-    "连接到 %@": {
-      "localizations": {
-        "en": {
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attach to %@"
-          }
-        }
-      }
-    },
-    "重命名会话": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rename Session"
+            "value": "未连接"
           }
         }
       }
@@ -9887,7 +13297,581 @@
         }
       }
     },
-    "%lld 个客户端": {
+    "tmux.attach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attach"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接"
+          }
+        }
+      }
+    },
+    "结束会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End session"
+          }
+        }
+      }
+    },
+    "结束 tmux 会话“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End tmux session “%@”?"
+          }
+        }
+      }
+    },
+    "终端正在这个会话里，结束后回到 shell。会话里运行的程序都会被结束。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal is in this session and goes back to its shell. Every program running in it ends."
+          }
+        }
+      }
+    },
+    "会话里运行的程序都会被结束。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every program running in it ends."
+          }
+        }
+      }
+    },
+    "重命名 tmux 会话": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename tmux session"
+          }
+        }
+      }
+    },
+    "例如 train": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. train"
+          }
+        }
+      }
+    },
+    "留空时由 tmux 编号。只能用字母、数字、- 和 _。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave it empty for tmux to number it. Letters, digits, - and _ only."
+          }
+        }
+      }
+    },
+    "只能用字母、数字、- 和 _。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letters, digits, - and _ only."
+          }
+        }
+      }
+    },
+    "tmux.create": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建"
+          }
+        }
+      }
+    },
+    "无法启动 %@：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "无法停止 %@：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t stop %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "无法重启 %@：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t restart %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "无法启用开机启动 %@：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t enable %1$@ at boot: %2$@"
+          }
+        }
+      }
+    },
+    "无法禁用开机启动 %@：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t disable %1$@ at boot: %2$@"
+          }
+        }
+      }
+    },
+    "%@ 已启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ started"
+          }
+        }
+      }
+    },
+    "%@ 已停止": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ stopped"
+          }
+        }
+      }
+    },
+    "%@ 已重启": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ restarted"
+          }
+        }
+      }
+    },
+    "%@ 已设为开机启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ now starts at boot"
+          }
+        }
+      }
+    },
+    "%@ 已取消开机启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ no longer starts at boot"
+          }
+        }
+      }
+    },
+    "读不到这个服务的状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read this service’s state"
+          }
+        }
+      }
+    },
+    "没有日志": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No journal entries"
+          }
+        }
+      }
+    },
+    "停止服务“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop service “%@”?"
+          }
+        }
+      }
+    },
+    "这是 SSH 服务：停止后新的连接都连不上这台主机，直到它再次启动。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the SSH service. Until it’s started again, no new connection can reach this host."
+          }
+        }
+      }
+    },
+    "停止后它提供的功能就不可用了，直到再次启动。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it provides is unavailable until it’s started again."
+          }
+        }
+      }
+    },
+    "重启服务“%@”？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart service “%@”?"
+          }
+        }
+      }
+    },
+    "服务会先停止再启动，中间短暂不可用。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service stops and starts again, so it’s briefly unavailable."
+          }
+        }
+      }
+    },
+    "终端没有连接。连接后这里显示主机的系统服务。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Once it is, the host’s services show here."
+          }
+        }
+      }
+    },
+    "这台主机没有使用 systemd，暂不支持管理它的服务。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host doesn’t use systemd, so its services can’t be managed yet."
+          }
+        }
+      }
+    },
+    "暂不支持管理 %@ 的服务，目前只支持使用 systemd 的 Linux 主机。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services on %@ can’t be managed yet. Only Linux hosts with systemd are supported."
+          }
+        }
+      }
+    },
+    "暂不支持管理这台主机的服务，目前只支持使用 systemd 的 Linux 主机。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host’s services can’t be managed yet. Only Linux hosts with systemd are supported."
+          }
+        }
+      }
+    },
+    "搜索服务名称或描述": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search names and descriptions"
+          }
+        }
+      }
+    },
+    "全部": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "没有服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No services"
+          }
+        }
+      }
+    },
+    "没有符合条件的服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching services"
+          }
+        }
+      }
+    },
+    "自定义服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom services"
+          }
+        }
+      }
+    },
+    "无描述": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No description"
+          }
+        }
+      }
+    },
+    "service.copy_journal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制日志"
+          }
+        }
+      }
+    },
+    "service.journal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日志"
+          }
+        }
+      }
+    },
+    "加载状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load state"
+          }
+        }
+      }
+    },
+    "运行状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active state"
+          }
+        }
+      }
+    },
+    "开机启动": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At boot"
+          }
+        }
+      }
+    },
+    "主进程 PID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main PID"
+          }
+        }
+      }
+    },
+    "任务数": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasks"
+          }
+        }
+      }
+    },
+    "重启次数": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restarts"
+          }
+        }
+      }
+    },
+    "退出状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit status"
+          }
+        }
+      }
+    },
+    "停止时间": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
+          }
+        }
+      }
+    },
+    "Unit 文件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unit file"
+          }
+        }
+      }
+    },
+    "终端没有连接。连接后这里显示主机的网络连接。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminal isn’t connected. Once it is, the host’s sockets show here."
+          }
+        }
+      }
+    },
+    "暂不支持查看 %@ 的网络连接，目前只支持 Linux 主机。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sockets on %@ can’t be listed yet. Only Linux hosts are supported."
+          }
+        }
+      }
+    },
+    "暂不支持查看这台主机的网络连接，目前只支持 Linux 主机。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host’s sockets can’t be listed yet. Only Linux hosts are supported."
+          }
+        }
+      }
+    },
+    "搜索地址、端口、状态、PID 或进程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address, port, state, PID or process"
+          }
+        }
+      }
+    },
+    "连接太多，只列出了前 %lld 条。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are too many sockets, so only the first %lld are listed."
+          }
+        }
+      }
+    },
+    "当前用户不是 root，只能看到自己的进程。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’re not logged in as root, so only your own processes show."
+          }
+        }
+      }
+    },
+    "这台主机没有 ss 命令，看不到占用连接的进程。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This host has no ss command, so the processes behind the sockets don’t show."
+          }
+        }
+      }
+    },
+    "筛选出 %lld 条": {
       "localizations": {
         "en": {
           "variations": {
@@ -9895,16 +13879,136 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld client"
+                  "value": "%lld match"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld clients"
+                  "value": "%lld matches"
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "全部协议": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All protocols"
+          }
+        }
+      }
+    },
+    "全部状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All states"
+          }
+        }
+      }
+    },
+    "其他状态": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other states"
+          }
+        }
+      }
+    },
+    "没有符合条件的连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching sockets"
+          }
+        }
+      }
+    },
+    "没有网络连接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sockets"
+          }
+        }
+      }
+    },
+    "本地": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
+          }
+        }
+      }
+    },
+    "远端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote"
+          }
+        }
+      }
+    },
+    "“%@”已有打开的终端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” already has a terminal open"
+          }
+        }
+      }
+    },
+    "进入已打开的终端，还是新开一个？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to an open terminal, or open a new one?"
+          }
+        }
+      }
+    },
+    "进入已打开的终端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to open terminal"
+          }
+        }
+      }
+    },
+    "进入终端 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to terminal %@"
+          }
+        }
+      }
+    },
+    "新开终端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open new terminal"
           }
         }
       }

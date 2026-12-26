@@ -27,17 +27,21 @@ final class TerminalSession: Identifiable {
     /// The host's files over SFTP on this terminal's connection, once
     /// asked for; it outlives reconnecting, its transfers with it.
     private(set) var files: FilesModel?
-    @ObservationIgnored lazy var tmux = TmuxModel(
-        execute: { [weak self] command in
-            guard let self else { throw SshError.NotConnected }
-            return try await self.runTmuxCommand(command)
-        }, enter: { [weak self] command in
-            guard let self else { throw SshError.NotConnected }
-            try self.enterTmuxCommand(command)
-        })
     /// AI 助手 beside this terminal, once asked for; its conversation
     /// outlives reconnecting.
     private(set) var assistant: ChatModel?
+    /// 历史命令 beside this terminal, once asked for: read on its
+    /// connection, again once it connects if it could not be.
+    private(set) var history: HistoryModel?
+    // The other tools beside this terminal, each once asked for: what they
+    // read is its host's, on its connection.
+    private(set) var tmux: TmuxModel?
+    private(set) var docker: DockerModel?
+    private(set) var services: ServicesModel?
+    private(set) var processes: ProcessesModel?
+    private(set) var connections: ConnectionsModel?
+    private(set) var monitor: TerminalMonitor?
+    private(set) var gpu: GpuModel?
 
     @ObservationIgnored private let core: Core
     @ObservationIgnored private var connection: Connection?
@@ -66,9 +70,9 @@ final class TerminalSession: Identifiable {
 
     /// Connects, or connects again after the terminal closed.
     func start() {
+        tmux?.disconnected()
         attempt += 1
         let attempt = attempt
-        tmux.reset()
         state = .connecting
         prompt = nil
         latency = nil
@@ -141,6 +145,110 @@ final class TerminalSession: Identifiable {
         return files
     }
 
+    /// 历史命令 beside this terminal, read on its connection.
+    func openHistory(store: HostStore) -> HistoryModel {
+        if let history {
+            return history
+        }
+        let history = HistoryModel(host: host, store: store, exec: beside)
+        self.history = history
+        return history
+    }
+
+    func openTmux() -> TmuxModel {
+        if let tmux { return tmux }
+        let tmux = TmuxModel(exec: beside) { [weak self] command in
+            guard let self else { return String(localized: "终端没有连接") }
+            return enterCommand(command, run: true)
+        }
+        self.tmux = tmux
+        return tmux
+    }
+
+    func openDocker() -> DockerModel {
+        if let docker { return docker }
+        let docker = DockerModel(exec: beside) { [weak self] command, seconds in
+            guard let self else { throw SshError.NotConnected }
+            return try await connected().execWithin(command: command, seconds: seconds).stdout
+        }
+        self.docker = docker
+        return docker
+    }
+
+    func openServices() -> ServicesModel {
+        if let services { return services }
+        let services = ServicesModel(exec: beside)
+        self.services = services
+        return services
+    }
+
+    func openProcesses() -> ProcessesModel {
+        if let processes { return processes }
+        let processes = ProcessesModel(exec: beside)
+        self.processes = processes
+        return processes
+    }
+
+    func openConnections() -> ConnectionsModel {
+        if let connections { return connections }
+        let connections = ConnectionsModel(exec: beside)
+        self.connections = connections
+        return connections
+    }
+
+    func openMonitor() -> TerminalMonitor {
+        if let monitor { return monitor }
+        let monitor = TerminalMonitor(host: host, exec: beside)
+        self.monitor = monitor
+        return monitor
+    }
+
+    func openGpu() -> GpuModel {
+        if let gpu { return gpu }
+        let gpu = GpuModel(exec: beside)
+        self.gpu = gpu
+        return gpu
+    }
+
+    /// `exec` for the tools, which the terminal holds.
+    private var beside: HostExec {
+        { [weak self] command in
+            guard let self else { throw SshError.NotConnected }
+            return try await exec(command)
+        }
+    }
+
+    private func connected() throws -> Connection {
+        guard state == .connected, let connection else {
+            throw SshError.NotConnected
+        }
+        return connection
+    }
+
+    /// Runs `command` on a channel of the terminal's connection, beside the
+    /// shell, as the desktop's right sidebar does: its output. Fails while
+    /// the terminal is not connected.
+    func exec(_ command: String) async throws -> Data {
+        try await connected().exec(command: command).stdout
+    }
+
+    /// Puts `command` on the shell's line in place of what is typed there,
+    /// and with `run` runs it, as a tap in 命令片段 or 历史命令 does; why
+    /// not, in words, when it cannot. As Android's `enterCommand`.
+    func enterCommand(_ command: String, run: Bool) -> String? {
+        guard state == .connected else {
+            return String(localized: "终端没有连接")
+        }
+        switch surface.insertCommand(command, run: run) {
+        case .fullScreen:
+            return String(localized: "终端里正在运行全屏程序，先退出它")
+        case .multiline:
+            return String(localized: "这是一条多行命令，在这个终端里只能直接执行")
+        case nil:
+            return nil
+        }
+    }
+
     /// AI 助手 beside this terminal: its sessions run on the terminal's
     /// connection, as it is when each starts.
     func openAssistant(_ app: AssistantModel, savedHost: @escaping () -> Host?) -> ChatModel {
@@ -163,19 +271,6 @@ final class TerminalSession: Identifiable {
         }
         self.prompt = nil
         connection?.answer(promptId: prompt.id, reply: reply)
-    }
-
-    private func runTmuxCommand(_ command: String) async throws -> String {
-        guard state == .connected, let connection else { throw SshError.NotConnected }
-        let attempt = attempt
-        let output = try await connection.exec(command: command)
-        guard self.attempt == attempt, state == .connected else { throw SshError.NotConnected }
-        return String(decoding: output.stdout, as: UTF8.self)
-    }
-
-    private func enterTmuxCommand(_ command: String) throws {
-        guard state == .connected, let terminal else { throw SshError.NotConnected }
-        try terminal.write(bytes: surface.shellCommandInput(command))
     }
 
     private func handle(_ event: ConnectionEvent, on connection: Connection, attempt: Int) {
@@ -209,6 +304,10 @@ final class TerminalSession: Identifiable {
             state = .connected
             files?.terminalConnected()
             assistant?.terminalConnected()
+            history?.terminalConnected()
+            processes?.terminalConnected()
+            monitor?.terminalConnected()
+            gpu?.terminalConnected()
             // The screen may have changed while the shell started.
             resize(surface.size)
             surface.focus()
@@ -253,7 +352,7 @@ final class TerminalSession: Identifiable {
         prompt = nil
         terminal = nil
         connection = nil
-        tmux.reset()
+        tmux?.disconnected()
         files?.terminalClosed()
         assistant?.terminalClosed()
         if let reason {

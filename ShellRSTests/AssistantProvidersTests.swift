@@ -48,7 +48,7 @@ struct AssistantProvidersTests {
         #expect(test.keychain.all["ai_key:\(id)"] == key)
         let provider = try #require(assistant.providers.first)
         #expect(provider.models == ["deepseek-reasoner", "deepseek-chat"])
-        #expect(provider.summary == String(localized: "OpenAI · \(2) 个模型 · \(service.baseUrl)"))
+        #expect(provider.summary == String(localized: "\("OpenAI") · \(2) 个模型 · \(service.baseUrl)"))
 
         try assistant.delete(provider)
         #expect(assistant.providers.isEmpty)

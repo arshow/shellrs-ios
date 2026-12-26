@@ -14,6 +14,14 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
     private var lastReportedSize: TerminalSize?
     private var restoreInput = false
     private var focusAllowed = true
+    /// A tool docked under the terminal has the room of the on-screen
+    /// keyboard, until the terminal is tapped to type into.
+    private var yieldsKeyboard = false
+    /// Whether typing brings up the on-screen keyboard, or only the row of
+    /// keys over an attached one: as last seen.
+    private var typesOnScreen: Bool?
+    /// The terminal was tapped, to type into in the docked tool's place.
+    var onKeyboardWanted: () -> Void = {}
     /// Bytes the user typed or pasted.
     var onInput: (Data) -> Void = { _ in }
     /// The columns, rows and pixels the terminal now has.
@@ -44,6 +52,15 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
         view.nativeForegroundColor = UIColor(white: 0.9, alpha: 1)
         view.keyboardDismissMode = .interactive
         view.keyboardButtonPressed = { [weak self] in self?.dismissInput() }
+        view.refusesKeys = { [weak self] in self?.keepsKeyboardDown == true }
+        // Beside SwiftTerm's own, which takes the keys: refused those.
+        let tap = UITapGestureRecognizer(target: self, action: #selector(tapped))
+        tap.cancelsTouchesInView = false
+        tap.delegate = self
+        view.addGestureRecognizer(tap)
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(keyboardChanged), name: UIResponder.keyboardWillChangeFrameNotification,
+            object: nil)
     }
 
     /// The size the terminal has now.
@@ -106,27 +123,13 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
             attachedToWindow()
         } else if view.isFirstResponder {
             restoreInput = true
-            view.resignFirstResponder()
+            _ = view.resignFirstResponder()
         }
     }
 
     /// Shows what the server sent.
     func feed(_ bytes: Data) {
         view.feed(byteArray: ArraySlice(bytes))
-    }
-
-    /// Start a toolbar command on the shell's input line, using the terminal's
-    /// paste mode and clearing any unfinished command first, as on desktop.
-    func shellCommandInput(_ command: String) throws -> Data {
-        guard let input = view.terminalInputStateSnapshot(), !input.isAlternateBuffer else {
-            throw TmuxProblem.shellUnavailable
-        }
-        var bytes = Data([0x05, 0x15]) // End of line, then clear to the beginning.
-        if input.bracketedPasteMode { bytes.append(contentsOf: EscapeSequences.bracketedPasteStart) }
-        bytes.append(contentsOf: command.utf8)
-        if input.bracketedPasteMode { bytes.append(contentsOf: EscapeSequences.bracketedPasteEnd) }
-        bytes.append(0x0d)
-        return bytes
     }
 
     /// Writes a line of the app's own into the terminal, dimmed, as the
@@ -177,17 +180,19 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
         case multiline
     }
 
-    /// Puts `command` on the shell's line for the user to run, in place of
-    /// what was typed there (Ctrl+E, Ctrl+U), as the desktop's 插入终端
-    /// does: not over a full-screen program, and not a command of several
-    /// lines unless the program takes a paste whole. Nil when it went in.
-    func insertCommand(_ command: String) -> InsertProblem? {
+    /// Puts `command` on the shell's line in place of what was typed there
+    /// (Ctrl+E, Ctrl+U), and with `run` presses Enter, as the desktop's
+    /// 插入终端, 命令片段 and 历史命令 do: not over a full-screen program, and
+    /// not a command of several lines left on the line unless the program
+    /// takes a paste whole (without one, its first line break would run
+    /// it). Nil when it went in. As Android's `insertCommand`.
+    func insertCommand(_ command: String, run: Bool = false) -> InsertProblem? {
         let state = view.terminalInputStateSnapshot()
         if state?.isAlternateBuffer == true {
             return .fullScreen
         }
         let bracketed = state?.bracketedPasteMode == true
-        if command.contains(where: \.isNewline), !bracketed {
+        if !run, command.contains(where: \.isNewline), !bracketed {
             return .multiline
         }
         // As a paste: lines end in Enter, and nothing in it can end the paste.
@@ -195,12 +200,54 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
             .replacingOccurrences(of: "\n", with: "\r")
             .filter { $0 != "\u{1b}" }
         let text = bracketed ? "\u{1b}[200~\(lines)\u{1b}[201~" : lines
-        onInput(Data("\u{05}\u{15}".utf8) + Data(text.utf8))
+        onInput(Data("\u{05}\u{15}".utf8) + Data(text.utf8) + Data((run ? "\r" : "").utf8))
         return nil
     }
 
-    func focus() {
+    /// Whether a tool docked under the terminal keeps the on-screen keyboard
+    /// away; one attached takes no room.
+    private var keepsKeyboardDown: Bool {
+        yieldsKeyboard && (typesOnScreen ?? (GCKeyboard.coalesced == nil))
+    }
+
+    @objc private func keyboardChanged(_ notification: Notification) {
+        guard let end = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect,
+            let screen = view.window?.screen
+        else {
+            return
+        }
+        let height = screen.bounds.intersection(end).height
+        // Put away, it says nothing of what comes up next.
+        if height > 0 {
+            typesOnScreen = height > 120
+        }
+    }
+
+    /// A tap on the terminal with a tool docked under it: the tool goes, and
+    /// the keyboard comes in its place.
+    @objc private func tapped() {
+        guard keepsKeyboardDown else { return }
+        yieldsKeyboard = false
+        onKeyboardWanted()
+        focus()
+    }
+
+    func setYieldsKeyboard(_ yields: Bool) {
+        guard yieldsKeyboard != yields else { return }
+        yieldsKeyboard = yields
+        if keepsKeyboardDown {
+            dismissInput()
+        }
+    }
+
+    /// Takes the keys; not from a tool docked under it unless the user
+    /// `asked`.
+    func focus(asked: Bool = false) {
         guard focusAllowed, view.window != nil else { return }
+        if asked, keepsKeyboardDown {
+            tapped()
+            return
+        }
         _ = view.becomeFirstResponder()
     }
 
@@ -208,7 +255,7 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
     /// resize may restore active input, but must not resurrect a dismissed keyboard.
     func dismissInput() {
         restoreInput = false
-        view.resignFirstResponder()
+        _ = view.resignFirstResponder()
     }
 
     /// SwiftTerm's function keys (F1–F10, Home, PgUp and the like) in place
@@ -224,7 +271,7 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
         // Its sender is not used; a button all the same, as Swift expects one.
         accessory.perform(Self.toggleKeys, with: UIButton())
         terminal.functionKeysAsked = false
-        focus()
+        focus(asked: true)
     }
 
     /// SwiftTerm's own: what its keyboard button does.
@@ -285,6 +332,15 @@ final class TerminalSurface: NSObject, TerminalViewDelegate {
     func rangeChanged(source: TerminalView, startY: Int, endY: Int) {}
 }
 
+extension TerminalSurface: UIGestureRecognizerDelegate {
+    func gestureRecognizer(
+        _ gestureRecognizer: UIGestureRecognizer,
+        shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
+    ) -> Bool {
+        true
+    }
+}
+
 /// The terminal's size in characters and pixels.
 struct TerminalSize: Equatable {
     var columns: UInt32
@@ -299,6 +355,9 @@ struct TerminalSize: Equatable {
 /// scale must also reach the remote PTY, after UIKit has completed its layout.
 private final class ResizingTerminalView: TerminalView {
     var geometryChanged: () -> Void = {}
+    /// Whether the terminal leaves the keys alone: UIKit gives them back to
+    /// it by itself, as a menu of the bar closes.
+    var refusesKeys: () -> Bool = { false }
     /// The keyboard button over the keyboard (keyboard.chevron.compact.down,
     /// the symbol for hiding the keyboard) was tapped.
     var keyboardButtonPressed: () -> Void = {}
@@ -320,6 +379,10 @@ private final class ResizingTerminalView: TerminalView {
         inputView = nil
         inputLoaded = nil
         keyboardButtonPressed()
+    }
+
+    override func becomeFirstResponder() -> Bool {
+        !refusesKeys() && super.becomeFirstResponder()
     }
 
     override func layoutSubviews() {
@@ -369,10 +432,16 @@ struct TerminalSurfaceView: UIViewRepresentable {
     @Environment(AppModel.self) private var model
 
     func makeUIView(context: Context) -> TerminalSurfaceHost {
-        TerminalSurfaceHost(surface: surface, allowsFocus: model.terminalInputAllowed)
+        surface.onKeyboardWanted = { [weak model] in
+            guard let model, model.sideToolDocked else { return }
+            model.sideTool = nil
+        }
+        surface.setYieldsKeyboard(model.sideToolDocked)
+        return TerminalSurfaceHost(surface: surface, allowsFocus: model.terminalInputAllowed)
     }
 
     func updateUIView(_ view: TerminalSurfaceHost, context: Context) {
+        surface.setYieldsKeyboard(model.sideToolDocked)
         view.allowsFocus = model.terminalInputAllowed
         if surface.view.superview === view { surface.setFocusAllowed(view.allowsFocus) }
     }

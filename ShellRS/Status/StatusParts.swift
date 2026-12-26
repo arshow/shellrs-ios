@@ -1,16 +1,21 @@
 import Charts
+import ShellRSCore
 import SwiftUI
 import UIKit
 
 /// How full or busy something is, as the desktop's 系统监控 colours it:
-/// green, orange from 70%, red from 90%.
+/// green, orange from 70%, red from 90%, by the core's levels.
 enum Severity {
     case normal
     case high
     case critical
 
     init(percent: Double) {
-        self = percent >= 90 ? .critical : percent >= 70 ? .high : .normal
+        switch loadLevel(percent: percent) {
+        case .normal: self = .normal
+        case .high: self = .high
+        case .critical: self = .critical
+        }
     }
 
     var color: Color {
@@ -242,11 +247,13 @@ struct TileButtonStyle: ButtonStyle {
     }
 }
 
-/// A share as a thin bar, filled in the colour of how full it is.
+/// A share as a thin bar, filled in the colour of how full it is, or in
+/// `fill` where being full is no worry.
 struct ThinMeter: View {
     /// 0 to 100; `nil` until known.
     let percent: Double?
     var height: CGFloat = 6
+    var fill: Color?
 
     var body: some View {
         let share = min(max((percent ?? 0) / 100, 0), 1)
@@ -255,7 +262,7 @@ struct ThinMeter: View {
             .overlay(alignment: .leading) {
                 GeometryReader { proxy in
                     Capsule()
-                        .fill(Severity(percent: percent ?? 0).color)
+                        .fill(fill ?? Severity(percent: percent ?? 0).color)
                         // A sliver still shows as a dot.
                         .frame(width: share > 0 ? max(height, proxy.size.width * share) : 0)
                 }
@@ -463,6 +470,13 @@ enum StatusFormat {
         Duration.seconds(Int64(seconds)).formatted(
             .units(
                 allowed: [.days, .hours, .minutes], width: .abbreviated, maximumUnitCount: 2))
+    }
+
+    /// 「3 天 4 小时」「2 分 5 秒」: a while, in its two biggest units.
+    static func span(_ seconds: UInt64) -> String {
+        Duration.seconds(Int64(clamping: seconds)).formatted(
+            .units(
+                allowed: [.days, .hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2))
     }
 
     /// 「12d 6h」「15h 8m」「8m」: an uptime short enough for a card's line,

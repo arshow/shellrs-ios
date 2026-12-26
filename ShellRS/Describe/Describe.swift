@@ -97,6 +97,20 @@ enum Describe {
             return secret(problem)
         case .AiProvider(let problem):
             return aiProvider(problem)
+        case .SnippetName:
+            return String(localized: "请输入片段名称")
+        case .SnippetCommand:
+            return String(localized: "请输入命令")
+        case .SnippetCategoryName:
+            return String(localized: "请输入分类名称")
+        case .SnippetCategoryNameTaken:
+            return String(localized: "同一层级下已有同名分类")
+        case .SnippetCategoryNotFound:
+            return String(localized: "分类已被删除")
+        case .SnippetCategoryIntoItself:
+            return String(localized: "无法把分类移动到它自己的下级")
+        case .HistoryFile:
+            return String(localized: "不是可以读取的历史文件")
         case .Closed:
             return String(localized: "已关闭")
         case .Internal(let detail):
@@ -182,6 +196,18 @@ enum Describe {
             String(localized: "删除凭据未能保存到本地数据库：\(detail)")
         case .recent:
             String(localized: "最近连接未能保存到本地数据库：\(detail)")
+        case .newSnippet:
+            String(localized: "新建命令片段未能保存到本地数据库：\(detail)")
+        case .saveSnippet:
+            String(localized: "命令片段的修改未能保存到本地数据库：\(detail)")
+        case .deleteSnippet:
+            String(localized: "删除命令片段未能保存到本地数据库：\(detail)")
+        case .newSnippetCategory:
+            String(localized: "新建分类未能保存到本地数据库：\(detail)")
+        case .saveSnippetCategory:
+            String(localized: "分类的修改未能保存到本地数据库：\(detail)")
+        case .deleteSnippetCategory:
+            String(localized: "删除分类未能保存到本地数据库：\(detail)")
         case .other:
             String(localized: "未能保存到本地数据库：\(detail)")
         }

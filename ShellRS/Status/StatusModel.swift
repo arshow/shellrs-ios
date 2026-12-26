@@ -149,10 +149,12 @@ final class StatusModel {
 
 /// One host on 状态: its connection, and what its readings say. Each
 /// reading is one command on a channel of the connection, every few
-/// seconds; the detail page's parts only while it is shown.
+/// seconds; the detail page's parts only while it is shown. What to ask
+/// for and what the answers say is the core's `StatusReader`, the reading
+/// the desktop's 系统监控 takes.
 @MainActor
 @Observable
-final class HostMonitor: Identifiable {
+final class HostMonitor: Identifiable, HostReadings {
     enum State: Equatable {
         /// Not looking: no page of 状态 is shown.
         case idle
@@ -174,12 +176,20 @@ final class HostMonitor: Identifiable {
         let transmitted: Double?
 
         var id: Date { at }
+
+        init(_ point: StatusPoint) {
+            at = Date(timeIntervalSince1970: Double(point.atMs) / 1000)
+            cpu = point.cpu
+            memory = point.memory
+            received = point.received
+            transmitted = point.transmitted
+        }
     }
 
     private(set) var host: Host
     private(set) var state = State.idle
-    /// Read once per connection.
-    private(set) var system: SystemInfo?
+    /// Read once per connection; the last connection's until then.
+    private(set) var system: HostSystem?
     private(set) var snapshot: HostSnapshot?
     /// Read every half minute.
     private(set) var disks: [DiskUsage]?
@@ -220,18 +230,13 @@ final class HostMonitor: Identifiable {
     @ObservationIgnored private var attempt = 0
     /// Whether a page wants it running.
     @ObservationIgnored private var wanted = false
-    @ObservationIgnored private var tracker = ReadingTracker()
-    @ObservationIgnored private var users: [UInt32: String] = [:]
-    @ObservationIgnored private var disksRead: Date?
-    @ObservationIgnored private var servicesRead: Date?
+    /// This connection's: one of its own for each, so a reading of the
+    /// last one still on its way counts for nothing.
+    @ObservationIgnored private var reader = StatusReader()
     @ObservationIgnored private var pause: Task<Void, Never>?
     @ObservationIgnored private var retry: Task<Void, Never>?
 
     static let interval: Duration = .seconds(3)
-    /// How often the slow parts are read: disks, failed units.
-    static let slowInterval: TimeInterval = 30
-    /// Three minutes of readings.
-    static let historyLength = 60
     /// How soon a connection the network dropped is tried again.
     static let retryDelay: Duration = .seconds(15)
 
@@ -308,15 +313,12 @@ final class HostMonitor: Identifiable {
         retry?.cancel()
         retry = nil
         state = .connecting
-        tracker.reset()
+        // Read all of it again: the host may have changed meanwhile, or
+        // be another one at the address. What was read shows until then.
+        reader = StatusReader()
         history = []
         latency = nil
         readingProblem = nil
-        // Read all of it again: the host may have changed meanwhile, or
-        // be another one at the address.
-        system = nil
-        disksRead = nil
-        servicesRead = nil
         let connection: Connection
         do {
             connection = try core.watchHost(id: host.id)
@@ -379,19 +381,16 @@ final class HostMonitor: Identifiable {
     }
 
     private func read(on connection: Connection, attempt: Int) async {
-        let now = Date()
-        let due = { (last: Date?) in
-            last.map { now.timeIntervalSince($0) >= Self.slowInterval } ?? true
-        }
-        let parts = ReadingParts(
-            system: system == nil, disks: due(disksRead), details: detailed,
-            services: detailed && due(servicesRead))
-        let parsed: HostReading.Parsed
+        let reader = reader
+        reader.setDetails(shown: detailed)
+        let request = reader.request(nowMs: Self.now())
+        let outcome: StatusOutcome
         do {
-            let stdout = try await connection.exec(command: HostReading.command(parts)).stdout
+            let stdout = try await connection.exec(command: request.command).stdout
+            let now = Self.now()
             // Some hundreds of KB with the processes: not on the main thread.
-            parsed = await Task.detached(priority: .utility) {
-                HostReading.parse(String(decoding: stdout, as: UTF8.self))
+            outcome = await Task.detached(priority: .utility) {
+                reader.read(parts: request.parts, output: stdout, nowMs: now)
             }.value
         } catch {
             if self.attempt == attempt {
@@ -402,43 +401,25 @@ final class HostMonitor: Identifiable {
         guard self.attempt == attempt else {
             return
         }
-        switch parsed {
+        switch outcome {
         case .unsupported(let system):
             self.attempt += 1
             connection.disconnect()
             self.connection = nil
             state = .unsupported(system)
-        case .reading(let reading):
-            apply(reading, parts: parts, at: Date())
+        case .read:
+            let status = reader.status()
+            system = status.system
+            snapshot = status.snapshot
+            disks = status.disks
+            failedUnits = status.failedUnits
+            history = status.history.map(Point.init)
+            readingProblem = nil
         }
     }
 
-    private func apply(_ reading: RawReading, parts: ReadingParts, at date: Date) {
-        if let system = reading.system {
-            self.system = system
-        }
-        if let users = reading.users {
-            self.users = users
-        }
-        if let disks = reading.disks {
-            self.disks = disks
-            disksRead = date
-        }
-        if parts.services {
-            failedUnits = reading.failedUnits
-            servicesRead = date
-        }
-        let snapshot = tracker.update(
-            reading, at: date, pageSize: system?.pageSize ?? 4096, users: users)
-        self.snapshot = snapshot
-        readingProblem = nil
-        let main = snapshot.mainInterface
-        history.append(
-            Point(
-                at: date, cpu: snapshot.cpu?.total, memory: snapshot.memory.percent,
-                received: main?.received, transmitted: main?.transmitted))
-        if history.count > Self.historyLength {
-            history.removeFirst(history.count - Self.historyLength)
-        }
+    /// The time the reader counts in: milliseconds since 1970.
+    private static func now() -> UInt64 {
+        UInt64(Date().timeIntervalSince1970 * 1000)
     }
 }

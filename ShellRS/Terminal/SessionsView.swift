@@ -25,7 +25,7 @@ struct SessionList: View {
                 }
                 .tint(.primary)
                 .swipeActions {
-                    Button("关闭", role: .destructive) {
+                    Button(session.isClosed ? "关闭" : "断开连接", role: .destructive) {
                         model.close(session)
                     }
                 }
@@ -58,11 +58,16 @@ struct SessionList: View {
 /// gray otherwise, as the desktop's tabs show it, and a key while its login
 /// waits for an answer.
 private struct SessionRow: View {
+    @Environment(AppModel.self) private var model
     let session: TerminalSession
 
     var body: some View {
         HStack(spacing: 12) {
-            HostMark(host: session.host, dimmed: session.state != .connected)
+            // The system is learned once connected, after the terminal took
+            // its copy of the host.
+            HostMark(
+                host: session.host, os: model.hosts.host(session.host.id)?.os,
+                dimmed: session.state != .connected)
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.host.title)
                     .lineLimit(1)

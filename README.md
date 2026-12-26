@@ -73,6 +73,15 @@ Every feature is free. The app shows a few ads, and a one-time in-app purchase r
 - Bring your own model service: OpenAI, Anthropic, or one compatible with either (DeepSeek, Ollama on your own network…). Model services sync with your other devices; their API keys go into the keychain.
 - Off until you turn it on in Settings › AI assistant.
 
+**Tools beside the terminal**
+
+- The desktop's right sidebar, on the terminal's own connection with no second login: in the terminal's Tools menu on iPhone, to the right of the terminal in wide windows, with a row of icons to switch.
+- Command snippets: keep the commands you use, tap one to type or run it, synced with the desktop. Command history: what bash, zsh or fish kept on the host, with search.
+- tmux: start, attach, detach, rename and end sessions. They run on when your phone drops off, ready to pick up again.
+- Docker: containers by Compose project, to start, stop, restart or delete, with details and logs; volumes, images and networks too.
+- systemd services with their state, journal and controls; processes; connections and listening ports; system monitor; and the utilization, memory and compute processes of NVIDIA GPUs and Huawei Ascend NPUs (hidden at first).
+- Choose which to show, and in what order, in Settings › Sidebar tools.
+
 **Sync**
 
 - End-to-end encrypted sync with ShellRS on macOS, Windows and Linux and on your other iPhones and iPads, through your own WebDAV server (Nextcloud, a Synology NAS…) or S3 bucket (AWS S3, Cloudflare R2, MinIO, Alibaba Cloud OSS, Tencent Cloud COS…).
@@ -82,7 +91,7 @@ Every feature is free. The app shows a few ads, and a one-time in-app purchase r
 **iPad and iPhone Duo**
 
 - In a wide window, a sidebar menu (Status, Hosts, Terminals, Credentials, Settings) with the selected page beside it. Narrower windows, such as iPhone or a narrow Split View, use tabs.
-- Switch between SFTP files, tmux sessions, and the AI assistant beside the terminal.
+- The terminal with its files, the AI assistant or another tool beside it.
 - On iPhone Duo, the inner screen gets the wide layout, and the terminal keeps clear of the fold and the cameras.
 - Folding, unfolding and resizing keep your sessions, the current page and any form you haven't finished.
 - [Keyboard shortcuts](#keyboard-shortcuts) for hosts, search, settings and terminals.
@@ -120,7 +129,7 @@ Every feature is free. The app shows a few ads, and a one-time in-app purchase r
 
 ## Download
 
-ShellRS for iOS is coming to the App Store. It runs on iPhone, iPad and iPhone Duo with iOS 17 or later. Until then, you can [build it from source](#building-from-source).
+Download ShellRS from the [App Store](https://apps.apple.com/app/shellrs/id6828910523) for iPhone and iPad running iOS or iPadOS 17 or later. See the [iOS changelog](CHANGELOG.md) or [build from source](#building-from-source).
 
 ShellRS for macOS, Windows and Linux is at [shellrs.com/download](https://shellrs.com/download).
 
@@ -128,7 +137,7 @@ ShellRS for macOS, Windows and Linux is at [shellrs.com/download](https://shellr
 
 1. On the Hosts page, tap + and fill in the address, port, user and how to log in. Passwords go into the keychain.
 2. Tap a host to open a terminal. On the first connection you're asked to confirm the host key.
-3. In a terminal, tap the folder button to browse the host's files over SFTP, or the sparkles button to ask the AI assistant. Manage tmux sessions with the split-view button in wide windows or More › tmux in narrow windows.
+3. In a terminal, tap the folder button to browse the host's files over SFTP, or the sparkles button to ask the AI assistant.
 4. To watch a server on the Status page, edit the host and turn on "Show on Status".
 5. Already using ShellRS on a computer? There, click "Show setup code…" in Settings › Cloud sync. Here, go to Settings › Cloud sync › "Join an existing sync", scan the code and enter the sync password.
 
@@ -142,7 +151,7 @@ With a hardware keyboard, hold ⌘ to see them. They work in the terminal too, a
 | ⌘K | Search |
 | ⌘, | Settings |
 | ⌘B | Show or hide the sidebar (wide windows) |
-| ⌘⌥B | Hide the right sidebar or restore this host’s last tool (wide windows) |
+| ⌘⌥B | Show or hide the tools beside the terminal (wide windows) |
 | ⌘W | Close the terminal shown |
 | ⌘} / ⌘{ | Next / previous terminal |
 | ⌘1 … ⌘8 | Show terminal 1 … 8; ⌘9 shows the last one |
@@ -188,7 +197,7 @@ Compared with the desktop app, the iOS edition doesn't have these yet:
 
 - Port forwarding
 - Telnet connections
-- The desktop's other sidebar tools: Docker, services, network connections, Kubernetes, command history and snippets
+- Kubernetes and projects, from the desktop's right sidebar
 - ZMODEM (`rz` / `sz`) in the terminal
 - Running the AI assistant's commands in the terminal itself (they run on a channel of their own)
 

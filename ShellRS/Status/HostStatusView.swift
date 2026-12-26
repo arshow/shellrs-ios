@@ -19,12 +19,7 @@ struct HostStatusView: View {
             if case .unsupported = monitor.state {
                 // Nothing more to read.
             } else if let snapshot = monitor.snapshot {
-                cpu(snapshot)
-                memory(snapshot)
-                network(snapshot)
-                disks(snapshot)
-                services
-                system(snapshot)
+                HostStatusSections(monitor: monitor, snapshot: snapshot)
             } else if monitor.state == .live || monitor.state == .connecting {
                 Section {
                     HStack {
@@ -95,6 +90,30 @@ struct HostStatusView: View {
         }
     }
 
+    private func openTerminal() {
+        do {
+            try model.openTerminal(on: monitor.host)
+        } catch {
+            model.hostListState.failure = Describe.store(error)
+        }
+    }
+}
+
+/// The sections of a host's details, on 状态 and in 系统监控 beside a
+/// terminal alike.
+struct HostStatusSections: View {
+    let monitor: any HostReadings
+    let snapshot: HostSnapshot
+
+    var body: some View {
+        cpu(snapshot)
+        memory(snapshot)
+        network(snapshot)
+        disks(snapshot)
+        services
+        system(snapshot)
+    }
+
     private func cpu(_ snapshot: HostSnapshot) -> some View {
         Section {
             if let cpu = snapshot.cpu {
@@ -118,7 +137,7 @@ struct HostStatusView: View {
                 series: [.init(name: "CPU", color: .accentColor, value: { $0.cpu })],
                 percent: true, format: { StatusFormat.percent($0) })
             if let load = snapshot.load {
-                loadAverage(load, cores: snapshot.coreCount)
+                loadAverage(load, cores: snapshot.cores)
                 if let running = load.running, let tasks = load.tasks {
                     figure("进程", String(localized: "\(String(running)) 运行 / 共 \(String(tasks))"))
                 }
@@ -131,15 +150,15 @@ struct HostStatusView: View {
             HStack {
                 Text(verbatim: "CPU")
                 Spacer()
-                if snapshot.coreCount > 0 {
-                    Text("\(snapshot.coreCount) 核")
+                if snapshot.cores > 0 {
+                    Text("\(snapshot.cores) 核")
                 }
             }
         } footer: {
             if let cpu = snapshot.cpu, cpu.iowait >= 10 || cpu.steal >= 10 {
                 Text("I/O 等待高说明磁盘跟不上；虚拟机窃取高说明宿主机超售，CPU 被别的虚拟机占用。")
-            } else if let load = snapshot.load, snapshot.coreCount > 0,
-                load.one >= Double(snapshot.coreCount)
+            } else if let load = snapshot.load, snapshot.cores > 0,
+                load.one >= Double(snapshot.cores)
             {
                 Text("1 分钟负载已超过核数，有进程在排队等 CPU 或磁盘。")
             }
@@ -235,7 +254,7 @@ struct HostStatusView: View {
                     title: disk.mount, percent: disk.percent,
                     detail: "\(StatusFormat.size(disk.used)) / \(StatusFormat.size(disk.used + disk.available))")
             }
-            ForEach(snapshot.diskIO ?? [], id: \.name) { disk in
+            ForEach(snapshot.diskIo ?? [], id: \.name) { disk in
                 LabeledContent {
                     HStack(spacing: 12) {
                         Label {
@@ -377,14 +396,6 @@ struct HostStatusView: View {
                 .imageScale(.small)
             Text(verbatim: StatusFormat.rate(value))
                 .monospacedDigit()
-        }
-    }
-
-    private func openTerminal() {
-        do {
-            try model.connect(monitor.host)
-        } catch {
-            model.hostListState.failure = Describe.store(error)
         }
     }
 }

@@ -1,6 +1,14 @@
 # A tag v<MARKETING_VERSION>, or a manual run, builds the app for the App
 # Store, signs it and uploads it to App Store Connect, where it shows in
-# TestFlight. Submitting it for review stays a click in App Store Connect.
+# TestFlight:
+#
+#   upload   builds, signs and uploads
+#   approve  waits in the environment `app-store-review` until the reviewer
+#            approves, so the build can be tried in TestFlight first
+#   submit   makes the version, with CHANGELOG's section as What's New, and
+#            submits it for review; approved by Apple, it goes on sale
+#
+# A manual run only uploads, unless its `submit` is checked.
 # The repository has Google's test AdMob IDs only; this is the one build that
 # gets the real ones. See docs/RELEASE.md for the secrets and variables.
 name: release
@@ -9,13 +17,14 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      submit:
+        description: Submit the build for review too, once approved here
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-
-concurrency:
-  group: release
-  cancel-in-progress: false
 
 jobs:
   upload:
@@ -24,6 +33,13 @@ jobs:
     runs-on: xcode-27
     environment: app-store
     timeout-minutes: 90
+    # Per job: a run waiting for approval doesn't hold up the next upload.
+    concurrency:
+      group: release-upload
+      cancel-in-progress: false
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      build: ${{ steps.version.outputs.build }}
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -74,6 +90,19 @@ jobs:
           build="$(date -u +%Y%m%d).$((10#$(date -u +%H%M)))"
           echo "Version $version ($build)"
           echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Release notes from both changelogs
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: python3 scripts/release-notes.py "$VERSION"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: notes
+          path: |
+            notes.md
+            notes.zh.md
 
       - name: App Store Connect key
         env:
@@ -133,3 +162,38 @@ jobs:
 
       - if: always()
         run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8
+
+  # An environment of its own, without secrets: `app-store` has no reviewer,
+  # so that the upload needs no approval, and its secrets can't be copied.
+  approve:
+    needs: upload
+    if: github.ref_type == 'tag' || inputs.submit
+    runs-on: ubuntu-latest
+    environment: app-store-review
+    steps:
+      - run: echo "Submitting ${{ needs.upload.outputs.version }} (${{ needs.upload.outputs.build }}) for review"
+
+  # Safe to run again (Re-run failed jobs): it goes on where it stopped.
+  submit:
+    needs: [upload, approve]
+    runs-on: ubuntu-latest
+    environment: app-store
+    timeout-minutes: 80
+    concurrency:
+      group: release-submit
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: notes
+      - name: Submit for review
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          VERSION: ${{ needs.upload.outputs.version }}
+          BUILD: ${{ needs.upload.outputs.build }}
+        run: python3 scripts/app-store.py submit "$VERSION" "$BUILD" --notes notes.md --notes-zh notes.zh.md

@@ -1,48 +1,42 @@
 import ShellRSCore
 import SwiftUI
 
-/// A terminal over the whole of a narrow window, with its bar.
+/// A terminal over the whole of a narrow window, with its bar and the tool
+/// docked under it.
 struct TerminalScreen: View {
     let session: TerminalSession
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        NavigationStack {
-            TerminalPane(session: session)
-                .background(Color.black.ignoresSafeArea())
-                .navigationTitle(session.host.title)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbarBackground(Color.black, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("收起", systemImage: "chevron.down") {
-                            model.hideTerminal()
+        DockingTools {
+            NavigationStack {
+                TerminalPane(session: session)
+                    .background(Color.black.ignoresSafeArea())
+                    .navigationTitle(session.host.title)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbarBackground(Color.black, for: .navigationBar)
+                    .toolbarBackground(.visible, for: .navigationBar)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("收起", systemImage: "chevron.down") {
+                                model.hideTerminal()
+                            }
+                        }
+                        ToolbarItem(placement: .principal) {
+                            TerminalTitle(session: session)
+                        }
+                        ToolbarItem(placement: .primaryAction) {
+                            ToolsMenu(session: session)
+                        }
+                        ToolbarItem(placement: .primaryAction) {
+                            TerminalMenu(session: session)
                         }
                     }
-                    ToolbarItem(placement: .principal) {
-                        TerminalTitle(session: session)
-                    }
-                    ToolbarItem(placement: .primaryAction) {
-                        Button("文件", systemImage: "folder") {
-                            model.showsFiles = true
-                        }
-                        .disabled(session.files == nil && session.isClosed)
-                    }
-                    ToolbarItem(placement: .primaryAction) {
-                        Button("AI 助手", systemImage: "sparkles") {
-                            model.showsAssistant = true
-                        }
-                        .disabled(session.assistant == nil && session.isClosed)
-                    }
-                    ToolbarItem(placement: .primaryAction) {
-                        TerminalMenu(session: session)
-                    }
-                }
+            }
+            // The terminal is dark whatever the system's appearance; what is
+            // shown over it is not.
+            .environment(\.colorScheme, .dark)
         }
-        // The terminal is dark whatever the system's appearance; what is
-        // shown over it is not.
-        .environment(\.colorScheme, .dark)
         .onAppear {
             session.surface.focusForKeyboard()
         }
@@ -96,16 +90,10 @@ struct TerminalTitle: View {
 
 /// The bar's 更多.
 struct TerminalMenu: View {
-    @Environment(AppModel.self) private var model
     let session: TerminalSession
 
     var body: some View {
         Menu("更多", systemImage: "ellipsis.circle") {
-            if !model.isWide {
-                Button("tmux", systemImage: "rectangle.split.2x1") {
-                    model.showsTmux = true
-                }
-            }
             // The keyboard button over the keyboard hides it: SwiftTerm's
             // function keys are here.
             if !session.isClosed {
@@ -120,7 +108,8 @@ struct TerminalMenu: View {
     }
 }
 
-/// Reconnect or disconnect, and close: the bar's menu and a tab's.
+/// Disconnect, which closes the terminal too; for one that ended by itself,
+/// reconnect or close: the bar's menu and a tab's.
 struct TerminalActions: View {
     let session: TerminalSession
     @Environment(AppModel.self) private var model
@@ -130,13 +119,13 @@ struct TerminalActions: View {
             Button("重新连接", systemImage: "arrow.clockwise") {
                 session.start()
             }
-        } else {
-            Button("断开连接", systemImage: "bolt.slash") {
-                session.disconnect()
+            Button("关闭", systemImage: "xmark", role: .destructive) {
+                model.close(session)
             }
-        }
-        Button("关闭", systemImage: "xmark", role: .destructive) {
-            model.close(session)
+        } else {
+            Button("断开连接", systemImage: "bolt.slash", role: .destructive) {
+                model.close(session)
+            }
         }
     }
 }

@@ -16,22 +16,6 @@ enum AppTab: Hashable {
     case settings
 }
 
-/// What shows beside a terminal, one at a time, as the desktop's right
-/// sidebar: beside it on a wide window with room, over it otherwise.
-enum SideTool: Hashable {
-    case files
-    case tmux
-    case assistant
-
-    /// Its width beside the terminal.
-    var width: Double {
-        switch self {
-        case .files, .tmux: AppLayout.filesMinimum
-        case .assistant: AppLayout.assistantMinimum
-        }
-    }
-}
-
 /// What a command asks of the host list.
 enum HostListRequest: Equatable {
     case newHost
@@ -52,6 +36,8 @@ final class AppModel {
     let status: StatusModel
     /// AI 助手: the model services and this device's choices.
     let assistant: AssistantModel
+    /// 命令片段, kept with the hosts and synced with them.
+    let snippets: SnippetsModel
     /// 状态 first, once it has hosts to show; the hosts until then. A wide
     /// window opens on its terminals: the hosts connected lately.
     var tab = AppTab.hosts
@@ -89,33 +75,96 @@ final class AppModel {
     /// Whether a wide window shows its sidebar; hidden, the page has the
     /// width.
     var sidebarShown = true
-    /// Remember the last tool even while the host's sidebar is closed.
-    private struct SidebarSelection {
-        let tool: SideTool
-        var visible: Bool
-    }
-    private var sideTools: [UInt64: SidebarSelection] = [:]
-
+    /// The tool that shows with the terminal shown: beside it on a wide
+    /// window as the desktop's right sidebar, under or over it otherwise.
+    /// Kept by host as the desktop keeps its right sidebar: a terminal shown
+    /// shows what its host's showed, and a host never shown one shows none.
     var sideTool: SideTool? {
         get {
-            guard let host = shownSession?.host.id, let selection = sideTools[host],
-                selection.visible
-            else { return nil }
-            return selection.tool
+            shownSession.flatMap { sideTools[$0.host.id] }
         }
         set {
-            guard let host = shownSession?.host.id else { return }
-            if let newValue {
-                sideTools[host] = SidebarSelection(tool: newValue, visible: true)
-            } else {
-                sideTools[host]?.visible = false
+            guard let host = shownSession?.host.id else {
+                return
+            }
+            sideTools[host] = newValue
+        }
+    }
+    /// What each host's terminals show beside them, while the app runs: its
+    /// terminals do not outlive it either.
+    private var sideTools: [UInt64: SideTool] = [:] {
+        didSet {
+            for (host, tool) in sideTools where oldValue[host] != tool {
+                lastSideTools[host] = tool
             }
         }
     }
+    /// The tool each host showed last, for the right sidebar to open on again.
+    @ObservationIgnored private var lastSideTools: [UInt64: SideTool] = [:]
 
-    var showsTmux: Bool {
-        get { sideTool == .tmux }
-        set { show(.tmux, newValue) }
+    /// 设置 › 侧栏功能: the tools' order, by `SideTool.key`; empty for the
+    /// desktop's. This device's own, not synced.
+    private var toolOrder: [String] {
+        didSet { defaults.set(toolOrder, forKey: Self.sideToolOrderKey) }
+    }
+    /// 设置 › 侧栏功能: the tools not offered, by `SideTool.key`.
+    private var hiddenTools: Set<String> {
+        didSet {
+            // As it came is no choice of the user's.
+            defaults.set(
+                hiddenTools == SideTool.hiddenAtFirst ? nil : hiddenTools.sorted(),
+                forKey: Self.hiddenSideToolsKey)
+        }
+    }
+
+    /// Every tool in the order 设置 › 侧栏功能 gives them: the keys it
+    /// keeps, unknown ones passed over, the rest after in the desktop's order.
+    var orderedSideTools: [SideTool] {
+        var tools: [SideTool] = []
+        for tool in toolOrder.compactMap(SideTool.init(rawValue:)) + SideTool.allCases
+        where !tools.contains(tool) {
+            tools.append(tool)
+        }
+        return tools
+    }
+
+    /// The tools a terminal offers, in their order.
+    var sideToolsShown: [SideTool] {
+        orderedSideTools.filter { !hiddenTools.contains($0.key) }
+    }
+
+    func isSideToolShown(_ tool: SideTool) -> Bool {
+        !hiddenTools.contains(tool.key)
+    }
+
+    /// Offers `tool` beside the terminals or not; one put away while beside
+    /// a terminal goes.
+    func setSideToolShown(_ tool: SideTool, _ shown: Bool) {
+        if shown {
+            hiddenTools.remove(tool.key)
+        } else {
+            hiddenTools.insert(tool.key)
+            sideTools = sideTools.filter { $0.value != tool }
+        }
+    }
+
+    /// Moves `tool` to `index` among them all, as 设置 › 侧栏功能 orders them.
+    func moveSideTool(_ tool: SideTool, to index: Int) {
+        var order = orderedSideTools
+        order.removeAll { $0 == tool }
+        order.insert(tool, at: min(max(index, 0), order.count))
+        // The desktop's own order is no choice of the user's.
+        toolOrder = order == SideTool.allCases ? [] : order.map(\.key)
+    }
+
+    /// Whether 侧栏功能 is as it came: the desktop's tools, in its order.
+    var sideToolsAreDefault: Bool {
+        orderedSideTools == SideTool.allCases && hiddenTools == SideTool.hiddenAtFirst
+    }
+
+    func resetSideTools() {
+        toolOrder = []
+        hiddenTools = SideTool.hiddenAtFirst
     }
 
     /// Whether the files of the terminal shown are shown beside or over it.
@@ -198,10 +247,33 @@ final class AppModel {
         terminalShown ? sideTool : nil
     }
 
+    /// The tool in sight that takes room beside the terminal: one docked
+    /// under it takes none.
+    private var toolBeside: SideTool? {
+        sideToolDocked ? nil : toolInSight
+    }
+
     /// Whether the sidebar is in sight: put away for the tool beside the
     /// terminal where there is no room for both.
     var sidebarVisible: Bool {
-        layout.showsSidebar(requested: sidebarShown, pane: toolInSight?.width)
+        layout.showsSidebar(requested: sidebarShown, pane: toolBeside?.width)
+    }
+
+    /// Whether a wide window has room for a tool beside the terminal: its
+    /// bar has 侧栏 then, else a narrow window's 工具 menu.
+    var sideToolsFitBeside: Bool {
+        layout.fitsFilesBesideTerminal
+    }
+
+    /// Whether the tool shown is beside the terminal, with room for both.
+    var sideToolBeside: Bool {
+        toolInSight.map { layout.fitsBesideTerminal(pane: $0.width) } ?? false
+    }
+
+    /// Whether the tool shown is under the terminal, as on an iPhone: no
+    /// room beside it, and one of those that dock.
+    var sideToolDocked: Bool {
+        toolInSight.map { $0.docked && !layout.fitsBesideTerminal(pane: $0.width) } ?? false
     }
 
     /// Whether the terminal chosen is in sight: over a narrow window's
@@ -211,9 +283,9 @@ final class AppModel {
     }
 
     /// Whether the tool beside the terminal takes the whole window: the two
-    /// do not fit side by side.
+    /// do not fit side by side, and it does not dock.
     var sideToolCoversTerminal: Bool {
-        toolInSight.map { !layout.fitsBesideTerminal(pane: $0.width) } ?? false
+        toolInSight.map { !$0.docked && !layout.fitsBesideTerminal(pane: $0.width) } ?? false
     }
 
     var filesCoverTerminal: Bool {
@@ -235,7 +307,7 @@ final class AppModel {
 
     func setSidebarVisible(_ visible: Bool) {
         // Automatic space budgeting is temporary, not a change in preference.
-        if let beside = toolInSight, !layout.fitsThreeColumns(pane: beside.width) {
+        if let beside = toolBeside, !layout.fitsThreeColumns(pane: beside.width) {
             if !visible { return }
             sideTool = nil
         }
@@ -264,6 +336,8 @@ final class AppModel {
     static let fontSizes = 10.0...28.0
     private static let fontSizeKey = "terminalFontSize"
     private static let appearanceKey = "appAppearance"
+    private static let sideToolOrderKey = "sideToolOrder"
+    private static let hiddenSideToolsKey = "hiddenSideTools"
     @ObservationIgnored private let defaults: UserDefaults
 
     init(
@@ -277,16 +351,21 @@ final class AppModel {
         appearance = defaults.string(forKey: Self.appearanceKey).flatMap(AppAppearance.init(rawValue:)) ?? .system
         let saved = defaults.double(forKey: Self.fontSizeKey)
         fontSize = Self.fontSizes.contains(saved) ? saved : Self.defaultFontSize
+        toolOrder = defaults.stringArray(forKey: Self.sideToolOrderKey) ?? []
+        hiddenTools = defaults.stringArray(forKey: Self.hiddenSideToolsKey).map(Set.init) ?? SideTool.hiddenAtFirst
         hosts = HostsModel(store: core.store())
+        let snippets = SnippetsModel(store: hosts.store)
+        self.snippets = snippets
         sync = SyncModel(service: core.sync(), deviceName: deviceName)
         let status = StatusModel(core: core, hosts: hosts, defaults: defaults)
         self.status = status
         let assistant = AssistantModel(core: core, store: hosts.store, defaults: defaults)
         self.assistant = assistant
-        hosts.onChange = { [sync, status, assistant] in
+        hosts.onChange = { [sync, status, assistant, snippets] in
             sync.storeChanged()
             status.hostsChanged()
             assistant.reload()
+            snippets.reload()
         }
         if !status.shownHosts.isEmpty {
             tab = .status
@@ -328,6 +407,26 @@ final class AppModel {
         sessions.append(session)
         shownSession = session
         session.start()
+    }
+
+    /// The host a terminal is wanted on that has some open already, until the
+    /// user chose one of them or another.
+    var askingToOpen: Host?
+
+    /// The terminals open on `host`, the disconnected ones too, in the list's
+    /// order.
+    func sessions(on host: Host) -> [TerminalSession] {
+        sessions.filter { $0.host.id == host.id }
+    }
+
+    /// Opens a terminal on `host`, as a tap on it in the hosts does. One with
+    /// terminals open already asks first, through `askingToOpen`.
+    func openTerminal(on host: Host) throws {
+        if host.isSsh, !sessions(on: host).isEmpty {
+            askingToOpen = host
+        } else {
+            try connect(host)
+        }
     }
 
     /// The app came back to the foreground: the connections may have died
@@ -388,27 +487,28 @@ final class AppModel {
         }
     }
 
-    /// The files beside the terminal shown on a wide window.
-    func toggleFiles() {
-        toggle(.files)
-    }
-
-    /// AI 助手 beside the terminal shown on a wide window.
-    func toggleAssistant() {
-        toggle(.assistant)
-    }
-
-    private func toggle(_ tool: SideTool) {
-        if isWide, terminalShown {
+    /// The terminal bar's 工具 menu and the sidebar's icons: `tool` shown, or
+    /// put away if it is the one shown.
+    func pick(_ tool: SideTool) {
+        if terminalShown {
             show(tool, sideTool != tool)
         }
     }
 
-    /// ⌘⌥B toggles the host's last tool, defaulting to Files.
+    /// The terminal bar's 侧栏 and ⌘⌥B: the right sidebar of the terminal
+    /// shown on a wide window put away, or shown on the tool its host showed
+    /// last, else the first offered.
     func toggleRightSidebar() {
-        guard isWide, terminalShown, let host = shownSession?.host.id else { return }
-        let lastTool = sideTools[host]?.tool ?? .files
-        sideTool = sideTool == nil ? lastTool : nil
+        guard isWide, terminalShown else {
+            return
+        }
+        if sideTool != nil {
+            sideTool = nil
+            return
+        }
+        let shown = sideToolsShown
+        let last = shownSession.flatMap { lastSideTools[$0.host.id] }
+        sideTool = last.flatMap { shown.contains($0) ? $0 : nil } ?? shown.first
     }
 
     /// The AI 助手 settings, as the panel beside a terminal opens them to

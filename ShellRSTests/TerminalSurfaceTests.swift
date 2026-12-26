@@ -170,4 +170,64 @@ struct TerminalSurfaceTests {
         #expect(surface.insertCommand("df -h") == .fullScreen)
         #expect(typed.count == 2)
     }
+
+    /// 执行 presses Enter after it, several lines or not.
+    @Test func aCommandToRunIsFollowedByEnter() {
+        let surface = TerminalSurface(fontSize: 13)
+        var typed: [Data] = []
+        surface.onInput = { typed.append($0) }
+        #expect(surface.insertCommand("df -h", run: true) == nil)
+        #expect(surface.insertCommand("cd /tmp\nls", run: true) == nil)
+        #expect(typed == [Data("\u{05}\u{15}df -h\r".utf8), Data("\u{05}\u{15}cd /tmp\rls\r".utf8)])
+        surface.feed(Data("\u{1b}[?1049h".utf8))
+        #expect(surface.insertCommand("df -h", run: true) == .fullScreen)
+        #expect(typed.count == 2)
+    }
+
+    /// A tool docked under the terminal has the on-screen keyboard's room:
+    /// the terminal does not take the keys, not even as UIKit gives them
+    /// back when a menu closes, until the user asks for them.
+    @Test func aDockedToolKeepsTheKeyboardDownUntilAskedFor() throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        let window = UIWindow(windowScene: scene)
+        let controller = UIViewController()
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        let surface = TerminalSurface(fontSize: 13)
+        let host = TerminalSurfaceHost(surface: surface)
+        controller.view.addSubview(host)
+        host.frame = CGRect(x: 0, y: 0, width: 400, height: 300)
+        var wanted = 0
+        surface.onKeyboardWanted = { wanted += 1 }
+        func keyboard(_ height: CGFloat) {
+            let screen = scene.screen.bounds
+            NotificationCenter.default.post(
+                name: UIResponder.keyboardWillChangeFrameNotification, object: nil,
+                userInfo: [
+                    UIResponder.keyboardFrameEndUserInfoKey: CGRect(
+                        x: 0, y: screen.height - height, width: screen.width, height: height)
+                ])
+        }
+
+        surface.focus()
+        keyboard(330)
+        #expect(surface.view.isFirstResponder)
+        surface.setYieldsKeyboard(true)
+        keyboard(0)
+        #expect(!surface.view.isFirstResponder)
+        surface.focus()
+        #expect(!surface.view.becomeFirstResponder())
+        #expect(wanted == 0)
+        // As a tap on it does.
+        surface.focus(asked: true)
+        #expect(surface.view.isFirstResponder)
+        #expect(wanted == 1)
+
+        // Only the row of keys over an attached keyboard: it takes no room.
+        keyboard(60)
+        surface.setYieldsKeyboard(true)
+        #expect(surface.view.isFirstResponder)
+        surface.setYieldsKeyboard(false)
+    }
 }

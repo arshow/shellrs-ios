@@ -1,0 +1,26 @@
+# What App Store Connect says now, read only: the versions and their state, the
+# latest builds and how their export compliance question was answered. Run by
+# hand; it also shows that the key still works. The log is public, as this
+# repository is: nothing in it is secret.
+name: app-store-status
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    if: github.repository == 'since2006/shellrs-ios'
+    runs-on: ubuntu-latest
+    environment: app-store
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 scripts/app-store.py status
